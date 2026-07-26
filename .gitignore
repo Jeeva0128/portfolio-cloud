@@ -1,0 +1,66 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# testing
+coverage/
+
+# next.js
+.next/
+out/
+
+# production
+build/
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# dev logs
+dev.log
+server.log
+
+# tool results / screenshots from dev
+tool-results/
+ref-*.png
+impl-*.png
+verify-*.png
+final-*.png
+
+# uploads / download artifacts
+upload/
+download/
+
+# reference data
+reference-site.json
+
+# tests
+/tests/
+
+# deployment / infra
+Caddyfile
+.zscripts
+mini-services/
+examples/
+
+# Z.ai skill system (not part of the portfolio project)
+skills/
+
+# worklog
+worklog.md
