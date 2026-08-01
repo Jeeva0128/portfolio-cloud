@@ -1,6 +1,6 @@
 export const profile = {
   name: 'JEEVANANDAN K',
-  firstName: 'JEEVA',
+  firstName: 'JEEVANANDAN',
   role: 'ASPIRING CLOUD ENGINEER',
   location: 'Chennai, India',
   currentProject: 'Portfolio Cloud',
