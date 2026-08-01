@@ -95,3 +95,252 @@ html.lenis, html.lenis body {
   background-color: #eb4d6d;
   color: white;
 }
+
+/* ==========================================================================
+   HERO CTA & STATS - PREMIUM CLOUD ENGINEERING ENHANCEMENTS (2026)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CTA BUTTONS
+   -------------------------------------------------------------------------- */
+
+.hero-cta {
+  /* No layout changes made here */
+}
+
+/* Base button styles to ensure consistency and smooth transitions */
+.hero-cta a {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  /* Typography improvements */
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Primary Button */
+.hero-cta .btn-primary {
+  background: rgba(14, 165, 233, 0.15); /* subtle glass background */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  box-shadow: 0 4px 24px rgba(14, 165, 233, 0.15),
+              inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Primary Button - Animated Blue Glow */
+.hero-cta .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.4), transparent);
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.hero-cta .btn-primary:hover::before {
+  left: 100%;
+  animation: none; /* Let the transition handle the slide */
+}
+
+/* Primary Button - Hover Lift & Shadow */
+.hero-cta .btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(14, 165, 233, 0.3),
+              inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  border-color: rgba(14, 165, 233, 0.6);
+  background: rgba(14, 165, 233, 0.25);
+}
+
+/* Primary Button - Icon Slide */
+.hero-cta .btn-primary span {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.hero-cta .btn-primary:hover span {
+  transform: translateX(4px);
+}
+
+/* Outline Buttons */
+.hero-cta .btn-outline {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1); /* glass border */
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Outline Buttons - Hover Fill & Border Glow */
+.hero-cta .btn-outline:hover {
+  background: rgba(14, 165, 233, 0.1); /* hover fill */
+  border-color: rgba(14, 165, 233, 0.4); /* soft blue outline */
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.15),
+              0 0 12px rgba(14, 165, 233, 0.2); /* animated border glow */
+}
+
+/* Outline Buttons - Icon Slide */
+.hero-cta .btn-outline span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.hero-cta .btn-outline:hover span {
+  transform: translateY(2px);
+}
+
+/* --------------------------------------------------------------------------
+   HERO STATS
+   -------------------------------------------------------------------------- */
+
+.hero-stats {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Effect - Subtle Animated Gradient Glow */
+.hero-stats::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at center, rgba(14, 165, 233, 0.4), transparent 60%);
+  opacity: 0.08; /* Opacity below 10% */
+  z-index: -1;
+  filter: blur(40px);
+  animation: pulse-glow 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.06; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 0.09; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+/* Stat Card (Item) */
+.hero-stats .stat-item {
+  position: relative;
+  background: rgba(17, 24, 39, 0.6); /* Translucent background */
+  backdrop-filter: blur(16px); /* Backdrop blur */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08); /* Subtle border */
+  border-radius: 16px; /* Rounded corners */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 
+              inset 0 1px 1px rgba(255, 255, 255, 0.05); /* Soft inner highlight & shadow */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform, box-shadow, border-color; /* GPU-friendly */
+}
+
+/* Floating Animations */
+.hero-stats .stat-item:nth-child(1) {
+  animation: float-1 6s ease-in-out infinite;
+}
+.hero-stats .stat-item:nth-child(2) {
+  animation: float-2 7s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+.hero-stats .stat-item:nth-child(3) {
+  animation: float-3 8s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+@keyframes float-1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes float-2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes float-3 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Stat Card - Micro Interactions (Hover) */
+.hero-stats .stat-item:hover {
+  transform: translateY(-8px) scale(1.02) !important; /* Override float */
+  animation-play-state: paused;
+  border-color: rgba(14, 165, 233, 0.3); /* Brighter border */
+  background: rgba(30, 41, 59, 0.7);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3),
+              0 0 20px rgba(14, 165, 233, 0.1),
+              inset 0 1px 1px rgba(255, 255, 255, 0.1); /* Stronger shadow */
+  z-index: 10;
+}
+
+/* Stat Number Typography */
+.hero-stats .stat-num {
+  font-weight: 800; /* Improved weight */
+  letter-spacing: -0.02em; /* Tighter letter spacing for contrast */
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.hero-stats .stat-item:hover .stat-num {
+  transform: scale(1.05); /* Slightly scales on hover */
+}
+
+/* Stat Label Typography */
+.hero-stats .stat-label {
+  font-weight: 500; /* Improved weight */
+  letter-spacing: 0.03em;
+  opacity: 0.6; /* Lower initial opacity for contrast */
+  transition: opacity 0.4s ease;
+}
+
+.hero-stats .stat-item:hover .stat-label {
+  opacity: 1; /* Label opacity becomes 100% */
+}
+
+/* --------------------------------------------------------------------------
+   ACCESSIBILITY - REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta a {
+    transition: none;
+  }
+  .hero-cta .btn-primary::before,
+  .hero-cta .btn-primary:hover::before {
+    display: none;
+  }
+  .hero-cta .btn-primary:hover,
+  .hero-cta .btn-outline:hover {
+    transform: none;
+  }
+  .hero-cta .btn-primary:hover span,
+  .hero-cta .btn-outline:hover span {
+    transform: none;
+  }
+  
+  .hero-stats::before {
+    animation: none;
+  }
+  .hero-stats .stat-item,
+  .hero-stats .stat-item:nth-child(1),
+  .hero-stats .stat-item:nth-child(2),
+  .hero-stats .stat-item:nth-child(3) {
+    animation: none !important;
+    transition: none;
+  }
+  .hero-stats .stat-item:hover {
+    transform: none !important;
+  }
+  .hero-stats .stat-num,
+  .hero-stats .stat-item:hover .stat-num {
+    transform: none !important;
+    transition: none;
+  }
+}
+
