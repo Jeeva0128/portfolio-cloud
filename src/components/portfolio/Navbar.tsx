@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
-import { profile } from '@/data/profile'
+import BrandLogo from './BrandLogo'
 import { navLinks } from '@/data/socials'
 
 export default function Navbar() {
@@ -19,15 +19,15 @@ export default function Navbar() {
         transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1], delay: 0.1 }}
       >
         <div
-          className="flex items-center justify-between bg-[#111] rounded-full px-6 py-3 w-[320px] md:w-[360px]"
+          className="flex items-center justify-between bg-[#111] rounded-full px-4 py-3 w-[360px] md:w-[440px]"
           style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.15)' }}
         >
-          <span
-            className="text-white font-bold text-base tracking-tight select-none"
-            style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif' }}
-          >
-            {profile.firstName}
-          </span>
+          <BrandLogo
+            tone="dark"
+            className="gap-2"
+            iconClassName="w-8 h-8"
+            labelClassName="text-[0.72rem] text-white"
+          />
 
           <button
             onClick={() => setIsOpen(true)}
