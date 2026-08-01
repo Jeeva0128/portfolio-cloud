@@ -1,38 +1,42 @@
 export interface ServiceItem {
   name: string
 }
+
 export interface ServiceCategory {
   title: string
   items: ServiceItem[]
   labels: string[]
 }
+
 export const services: ServiceCategory[] = [
   {
-    title: 'Website Migration',
-    labels: ['Startup', 'Agency', 'SaaS'],
+    title: 'Cloud Engineering',
+    labels: ['AWS', 'Azure', 'Cloud'],
     items: [
-      { name: 'Web Migration' },
-      { name: 'Optimization' },
-      { name: 'Framer Rebuild' },
-      { name: 'Framer Templates' },
+      { name: 'Cloud Infrastructure' },
+      { name: 'Virtual Networks (VPC)' },
+      { name: 'IAM & Security' },
+      { name: 'Cloud Architecture' },
     ],
   },
   {
-    title: 'Frontend Development',
-    labels: [],
+    title: 'DevOps & Automation',
+    labels: ['Docker', 'CI/CD', 'Automation'],
     items: [
-      { name: 'UI Dev' },
-      { name: 'Responsive Layouts' },
-      { name: 'Web Performance' },
+      { name: 'Docker Containers' },
+      { name: 'CI/CD Pipelines' },
+      { name: 'Infrastructure as Code' },
+      { name: 'Linux Automation' },
     ],
   },
   {
-    title: 'Product Consulting',
-    labels: [],
+    title: 'Backend & APIs',
+    labels: ['Node.js', 'Express', 'REST'],
     items: [
-      { name: 'Product Direction' },
-      { name: 'Web Strategy' },
-      { name: 'Technical Guidance' },
+      { name: 'REST API Development' },
+      { name: 'Authentication' },
+      { name: 'Database Integration' },
+      { name: 'Cloud Deployment' },
     ],
   },
 ]
