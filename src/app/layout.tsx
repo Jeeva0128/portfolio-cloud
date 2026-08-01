@@ -14,7 +14,7 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: "Jeevanandan K — Aspiring Cloud Engineer",
+  title: "Jeeva — Aspiring Cloud Engineer",
   description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
   icons: {
     icon: "/favicon.svg",
