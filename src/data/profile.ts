@@ -1,16 +1,16 @@
 export const profile = {
-  name: 'MAJD',
-  firstName: 'Majd',
-  role: 'SOFTWARE ENGINEER',
-  location: 'Syria',
-  currentProject: 'Templyo',
-  currentProjectDesc: 'a platform for high-quality Framer templates',
-  greeting: 'Hey!',
-  intro: `I'm Majd, a builder based in Syria, currently working on Templyo, a platform for high-quality Framer templates.`,
-  description: `I'm a software engineer and Framer creator with a strong focus on building modern, scalable, and conversion-driven web experiences.
-Over the years, I've created and shipped multiple SaaS products and Framer templates used by global customers, helping them launch faster.`,
+  name: 'JEEVANANDAN K',
+  firstName: 'JEEVA',
+  role: 'ASPIRING CLOUD ENGINEER',
+  location: 'Chennai, India',
+  currentProject: 'Portfolio Cloud',
+  currentProjectDesc:
+    'A modern cloud engineering portfolio showcasing projects, skills, and infrastructure.',
+  greeting: 'Hello!',
+  intro: `I'm Jeevanandan, an aspiring Cloud Engineer from Chennai, India, passionate about designing scalable cloud infrastructure, automation, and DevOps solutions.`,
+  description: `I'm a B.Tech Information Technology student focused on Cloud Engineering, AWS, Linux, Docker, and DevOps. I enjoy building real-world cloud projects, automating workflows, and continuously learning modern cloud technologies while preparing for a career in Cloud Engineering.`,
   copyrightYear: '2026',
-  creatingSince: '2020',
-  email: 'hello@example.com',
-  heroTitle: ['SOFTWARE', 'ENGINEER'],
+  creatingSince: '2025',
+  email: 'jeevanandan5451@gmail.com', // Replace with your real email
+  heroTitle: ['CLOUD', 'ENGINEER'],
 }
