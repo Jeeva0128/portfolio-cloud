@@ -1,27 +1,38 @@
 export interface Testimonial {
-  quote: string
-  name: string
-  role: string
+  title: string
+  body: string
+  highlights: string[]
+  footer: string
 }
 export const testimonials: Testimonial[] = [
   {
-    quote: "Templyo completely changed how I approach building sites in Framer. The templates are not just beautiful, they're actually structured in a way that makes scaling so much easier.",
-    name: 'Yakoub Kashmiri',
-    role: 'Marketing Director',
+    title: 'Cloud Infrastructure',
+    body: 'I design and build scalable cloud infrastructure while learning modern cloud platforms and best practices.',
+    highlights: [
+      'AWS Cloud',
+      'Amazon EC2',
+      'Amazon S3',
+      'IAM',
+      'Virtual Private Cloud (VPC)',
+      'Linux Administration',
+      'Networking Fundamentals',
+      'Cloud Architecture',
+    ],
+    footer: 'Focused on building secure and scalable cloud environments.',
   },
   {
-    quote: "I've tried dozens of Framer templates, but Templyo stands out. Everything feels intentional, from the layout to the smallest interactions.",
-    name: 'Daniel K.',
-    role: 'Indie Maker',
-  },
-  {
-    quote: 'Templyo saved me weeks of work. I was able to launch my landing page in a day, and it still looks fully custom.',
-    name: 'Mark M.',
-    role: 'Startup Founder',
-  },
-  {
-    quote: 'The quality is insane. Clean structure, smooth animations, and super easy to customize. It feels like a premium product from start to finish.',
-    name: 'Omar H.',
-    role: 'Frontend Developer',
+    title: 'DevOps & Backend',
+    body: 'I build backend services and automate development workflows using modern DevOps practices.',
+    highlights: [
+      'Docker',
+      'Git & GitHub',
+      'CI/CD Pipelines',
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+      'Bash Scripting',
+      'Infrastructure as Code',
+    ],
+    footer: 'Passionate about automation, reliability and continuous improvement.',
   },
 ]
