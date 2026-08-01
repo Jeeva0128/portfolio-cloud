@@ -3,6 +3,7 @@
 import { navLinks, socials } from '@/data/socials'
 import ScrollReveal from './ScrollReveal'
 import type { ReactNode } from 'react'
+import BrandLogo from './BrandLogo'
 
 const socialIcons: Record<string, ReactNode> = {
   X: (
@@ -45,12 +46,14 @@ export default function Footer() {
         <ScrollReveal>
           <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
             {/* LEFT: Brand */}
-            <div
-              className="text-2xl font-bold text-[#111]"
-              style={{ fontFamily: 'var(--font-archivo)' }}
-            >
-              MAJD
-            </div>
+            <BrandLogo
+              tone="light"
+              showSubtitle
+              className="justify-center md:justify-start"
+              iconClassName="w-11 h-11"
+              labelClassName="text-[#111] text-[0.72rem]"
+              subtitleClassName="text-[#111]/55"
+            />
 
             {/* CENTER: Nav links */}
             <nav
