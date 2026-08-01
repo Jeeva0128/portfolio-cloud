@@ -1,14 +1,27 @@
 export const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'About Me', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Works', href: '#projects' },
+  { label: 'About', href: '#about' },
+  { label: 'Expertise', href: '#services' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Journey', href: '#experience' },
   { label: 'Contact', href: '#contact' },
 ]
 
 export const socials = [
-  { name: 'X', href: '#' },
-  { name: 'Instagram', href: '#' },
-  { name: 'LinkedIn', href: '#' },
-  { name: 'YouTube', href: '#' },
+  {
+    name: 'GitHub',
+    href: 'https://github.com/your-username',
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://linkedin.com/in/your-profile',
+  },
+  {
+    name: 'Email',
+    href: 'mailto:your@email.com',
+  },
+  {
+    name: 'Resume',
+    href: '/resume.pdf',
+  },
 ]
