@@ -14,10 +14,12 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: "MAJD — Software Engineer",
-  description: "Software engineer and Framer creator building modern, scalable, and conversion-driven web experiences.",
+  title: "Jeevanandan K — Aspiring Cloud Engineer",
+  description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/logo-light.svg",
   },
 }
 
