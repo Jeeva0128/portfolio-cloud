@@ -4,7 +4,6 @@ import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { profile } from '@/data/profile'
 import Image from 'next/image'
-import BrandLogo from './BrandLogo'
 
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -174,12 +173,7 @@ export default function Hero() {
                 transform: 'rotateY(180deg)',
               }}
             >
-              <BrandLogo
-                tone="dark"
-                showLabel={false}
-                iconClassName="w-12 h-12"
-                className="justify-center mb-4"
-              />
+              <div className="mb-4 h-12" aria-hidden="true" />
               <p
                 className="text-2xl md:text-3xl font-black uppercase tracking-tight"
                 style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif' }}
