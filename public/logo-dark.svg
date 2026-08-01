@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Jeevanandan K - White Logo">
+  <!-- Infrastructure Platform Base -->
+  <path id="platform-base" d="M24 98H104" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Cloud Boundary -->
+  <path id="cloud-outline" d="M32 88A16 16 0 0 1 32 56A20 20 0 0 1 64 36A20 20 0 0 1 96 56A16 16 0 0 1 96 88Z" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Letters J and K -->
+  <path id="letter-j" d="M56 44V70A7 7 0 0 1 42 70V62" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="letter-k" d="M72 44V76M72 60L86 46M72 60L86 74" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
