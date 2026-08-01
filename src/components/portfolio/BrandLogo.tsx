@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { profile } from '@/data/profile'
 
 type BrandLogoTone = 'primary' | 'light' | 'dark'
@@ -13,14 +12,7 @@ type BrandLogoProps = {
   subtitleClassName?: string
 }
 
-const logoSources: Record<BrandLogoTone, string> = {
-  primary: '/logo.svg',
-  light: '/logo-light.svg',
-  dark: '/logo-dark.svg',
-}
-
 export default function BrandLogo({
-  tone = 'primary',
   showLabel = true,
   showSubtitle = false,
   className = '',
@@ -30,14 +22,9 @@ export default function BrandLogo({
 }: BrandLogoProps) {
   return (
     <div className={`inline-flex items-center gap-3 ${className}`.trim()}>
-      <Image
-        src={logoSources[tone]}
-        alt=""
+      <div
         aria-hidden="true"
-        width={48}
-        height={48}
         className={`shrink-0 ${iconClassName}`.trim()}
-        priority={false}
       />
 
       {showLabel && (

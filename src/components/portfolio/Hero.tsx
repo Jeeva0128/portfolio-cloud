@@ -4,52 +4,21 @@ import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { profile } from '@/data/profile'
 import Image from 'next/image'
+import { Cloud, ServerCog } from 'lucide-react'
 
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
 const PROFILE_IMAGE =
   'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop&crop=face'
 
-function SparkleIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 80 80"
-      fill="none"
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M40 0L44 36L80 40L44 44L40 80L36 44L0 40L36 36L40 0Z"
-        fill="#111"
-      />
-      <path
-        d="M40 0L44 36L80 40L44 44L40 80L36 44L0 40L36 36L40 0Z"
-        fill="#eb4d6d"
-        opacity="0.3"
-      />
-    </svg>
-  )
+const floatSparkle = {
+  y: [0, -8, 0],
+  rotate: [-15, -8, -15],
 }
 
-function LightningIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 72"
-      fill="none"
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M28 0L0 38H18L14 72L48 28H28L28 0Z"
-        fill="#111"
-      />
-      <path
-        d="M28 0L0 38H18L14 72L48 28H28L28 0Z"
-        fill="#eb4d6d"
-        opacity="0.2"
-      />
-    </svg>
-  )
+const floatLightning = {
+  y: [0, 8, 0],
+  rotate: [20, 12, 20],
 }
 
 export default function Hero() {
@@ -90,11 +59,11 @@ export default function Hero() {
       onMouseLeave={handleMouseLeave}
     >
       {/* ─────────── Hero text ─────────── */}
-      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[26vh] md:pt-[28vh] z-10 pointer-events-none">
+      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[26vh] md:pt-[28vh] z-10 pointer-events-none text-center">
         {profile.heroTitle.map((line, i) => (
-          <div key={line} className="overflow-hidden" style={{ lineHeight: 0.9 }}>
+          <div key={line} className="w-full overflow-hidden flex justify-center" style={{ lineHeight: 0.9 }}>
             <motion.div
-              className="flex items-center justify-center uppercase"
+              className="inline-flex items-center justify-center uppercase"
               style={{
                 fontSize: 'clamp(56px, 10vw, 130px)',
                 fontWeight: 900,
@@ -109,15 +78,31 @@ export default function Hero() {
               transition={{ duration: 1, ease: EASE, delay: 0.3 + i * 0.15 }}
             >
               {i === 0 && (
-                <SparkleIcon
-                  className="flex-shrink-0 w-[clamp(36px,5.5vw,80px)] h-[clamp(36px,5.5vw,80px)] -rotate-[15deg]"
-                />
+                <motion.span
+                  aria-hidden="true"
+                  className="flex-shrink-0 inline-flex"
+                  animate={floatSparkle}
+                  transition={{ duration: 5.5, ease: 'easeInOut', repeat: Infinity }}
+                >
+                  <Cloud
+                    className="w-[clamp(36px,5.5vw,80px)] h-[clamp(36px,5.5vw,80px)] text-[#111]"
+                    strokeWidth={1.8}
+                  />
+                </motion.span>
               )}
               <span>{line}</span>
               {i === 1 && (
-                <LightningIcon
-                  className="flex-shrink-0 w-[clamp(30px,5vw,65px)] h-[clamp(42px,7vw,90px)] rotate-[20deg]"
-                />
+                <motion.span
+                  aria-hidden="true"
+                  className="flex-shrink-0 inline-flex"
+                  animate={floatLightning}
+                  transition={{ duration: 6.2, ease: 'easeInOut', repeat: Infinity, delay: 0.3 }}
+                >
+                  <ServerCog
+                    className="w-[clamp(30px,5vw,65px)] h-[clamp(42px,7vw,90px)] text-[#111]"
+                    strokeWidth={1.8}
+                  />
+                </motion.span>
               )}
             </motion.div>
           </div>
@@ -198,70 +183,6 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* ─────────── Bottom-left: ©2026 ─────────── */}
-      <div
-        className="fixed bottom-8 left-8 md:left-12 z-20 pointer-events-none select-none text-[48px] md:text-[80px]"
-        style={{
-          fontWeight: 800,
-          fontFamily: 'var(--font-archivo), Archivo, sans-serif',
-          color: '#111',
-          lineHeight: 1,
-        }}
-      >
-        ©{profile.copyrightYear}
-      </div>
-
-      {/* ─────────── Bottom-right: /CREATING SINCE ─────────── */}
-      <div
-        className="hidden sm:block fixed bottom-12 right-48 md:right-56 z-20 pointer-events-none select-none"
-        style={{
-          fontSize: 12,
-          letterSpacing: '0.1em',
-          color: '#11111180',
-          fontFamily: 'var(--font-inter), Inter, sans-serif',
-          textTransform: 'uppercase',
-        }}
-      >
-        /CREATING SINCE {profile.creatingSince}
-      </div>
-
-      {/* ─────────── Bottom-right buttons ─────────── */}
-      <div className="fixed bottom-8 right-8 z-20 flex flex-col gap-3">
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.02, y: -1 }}
-          whileTap={{ scale: 0.98 }}
-          className="bg-[#111] text-white rounded-[12px] px-5 py-3 text-xs md:px-6 md:py-3.5 md:text-sm font-semibold"
-          style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-        >
-          Use for Free
-        </motion.button>
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.02, y: -1 }}
-          whileTap={{ scale: 0.98 }}
-          className="bg-[#111] text-white rounded-[12px] px-5 py-3 text-xs md:px-6 md:py-3.5 md:text-sm font-semibold"
-          style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-        >
-          More Templates
-        </motion.button>
-
-        {/* Made in Framer badge */}
-        <div
-          className="mt-1 bg-white rounded-full px-3 py-1.5 inline-flex items-center gap-1.5"
-          style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.08)' }}
-        >
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-            <path d="M5 3L19 12L12 13L9 20L5 3Z" fill="#111" />
-          </svg>
-          <span
-            className="text-[11px] font-medium text-[#111]"
-            style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-          >
-            Made in Framer
-          </span>
-        </div>
-      </div>
     </section>
   )
 }

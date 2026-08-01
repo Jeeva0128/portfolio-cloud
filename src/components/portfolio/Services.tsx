@@ -10,12 +10,12 @@ const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
 export default function Services() {
   return (
-    <section id="services" className="py-24 md:py-40 px-6 md:px-12 lg:px-20">
+    <section id="skills" className="py-24 md:py-40 px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl mx-auto">
         {/* Eyebrow label */}
         <ScrollReveal>
           <p className="text-xs md:text-sm uppercase tracking-widest text-[#111]/50 mb-4">
-            Services
+            Skills
           </p>
         </ScrollReveal>
 
@@ -28,13 +28,13 @@ export default function Services() {
         {/* Description */}
         <ScrollReveal delay={0.1}>
           <p className="text-base md:text-lg max-w-2xl text-[#111]/60 leading-relaxed mb-16">
-            Clean, scalable digital products built to move fast, stay simple,
-            and perform in real-world use, driven by clarity, structured
-            systems, and intentional design.
+            Cloud-focused solutions built to be secure, scalable, and reliable,
+            with a strong emphasis on infrastructure, automation, and practical
+            engineering systems.
           </p>
         </ScrollReveal>
 
-        {/* Service cards grid */}
+        {/* Skill cards grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {services.map((service, index) => (
             <ScrollReveal

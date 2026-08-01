@@ -63,14 +63,14 @@ export default function About() {
 
         {/* CTA */}
         <ScrollReveal delay={0.4}>
-          <button
-            type="button"
+          <a
+            href="#contact"
             className="mt-16 md:mt-20 group inline-flex items-center gap-3 bg-[#111] text-white px-8 py-4 rounded-full font-medium transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
             style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
           >
             Get Started
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </a>
         </ScrollReveal>
       </div>
     </section>

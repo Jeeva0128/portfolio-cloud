@@ -13,7 +13,7 @@ export default function Blog() {
       <div className="max-w-7xl mx-auto">
         <div style={{ fontFamily: 'var(--font-archivo)' }}>
           <AnimatedText
-            text="Thoughts"
+            text="Cloud Thoughts"
             className="text-3xl md:text-5xl font-extrabold mb-12 md:mb-16"
           />
         </div>
@@ -58,7 +58,7 @@ export default function Blog() {
         <div className="mt-16 text-center">
           <div style={{ fontFamily: 'var(--font-archivo)' }}>
             <AnimatedText
-              text="See how we shape brands with clarity and craft— explore our blog"
+                text="See how we shape cloud systems with clarity, reliability, and automation— explore our insights"
               className="text-2xl md:text-4xl font-extrabold max-w-3xl mx-auto justify-center"
             />
           </div>

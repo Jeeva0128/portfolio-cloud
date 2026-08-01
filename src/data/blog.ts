@@ -6,15 +6,15 @@ export interface BlogPost {
 }
 export const blogPosts: BlogPost[] = [
   {
-    title: 'Building Trust Through Clear Design',
+    title: 'Designing Secure Cloud Foundations',
     date: 'May 5, 2025',
-    description: 'How thoughtful visual choices create a stronger sense of reliability for modern brands.',
+    description: 'How strong network boundaries, IAM, and architecture choices build reliable cloud systems.',
     image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=500&fit=crop',
   },
   {
-    title: 'The Role of Art Direction in Branding',
+    title: 'Cloud Automation and Delivery Pipelines',
     date: 'Jun 16, 2025',
-    description: 'Why visual direction helps brands create emotion and a distinct point of view.',
+    description: 'Why infrastructure automation, CI/CD, and container workflows improve speed and consistency.',
     image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=500&fit=crop',
   },
 ]
