@@ -9,7 +9,7 @@ import Image from 'next/image'
 const FLOATERS = [
   {
     id: 'cloud',
-    top: '18%', left: '7%',
+    className: 'top-[8%] md:top-[22%] left-[4%] md:left-[16%]',
     delay: 0,
     duration: 6,
     yRange: [-14, 14],
@@ -25,7 +25,7 @@ const FLOATERS = [
   },
   {
     id: 'aws',
-    top: '30%', right: '6%',
+    className: 'top-[12%] md:top-[34%] right-[4%] md:right-[15%]',
     delay: 0.8,
     duration: 7.5,
     yRange: [12, -12],
@@ -42,7 +42,7 @@ const FLOATERS = [
   },
   {
     id: 'terminal',
-    top: '62%', left: '5%',
+    className: 'top-[88%] md:top-[58%] left-[4%] md:left-[14%]',
     delay: 1.4,
     duration: 8,
     yRange: [-10, 10],
@@ -56,7 +56,7 @@ const FLOATERS = [
   },
   {
     id: 'docker',
-    top: '15%', right: '13%',
+    className: 'top-[82%] md:top-[20%] right-[4%] md:right-[22%]',
     delay: 0.4,
     duration: 5.5,
     yRange: [-16, 16],
@@ -72,7 +72,7 @@ const FLOATERS = [
   },
   {
     id: 'ping',
-    top: '75%', right: '8%',
+    className: 'top-[75%] md:top-[70%] right-[4%] md:right-[18%]',
     delay: 1.8,
     duration: 6.8,
     yRange: [10, -10],
@@ -89,7 +89,7 @@ const FLOATERS = [
   },
   {
     id: 'bracket',
-    top: '48%', left: '3%',
+    className: 'top-[45%] md:top-[46%] left-[2%] md:left-[12%]',
     delay: 2.2,
     duration: 9,
     yRange: [-8, 8],
@@ -105,7 +105,7 @@ const FLOATERS = [
   },
   {
     id: 'ring',
-    top: '40%', right: '3%',
+    className: 'top-[40%] md:top-[44%] right-[2%] md:right-[12%]',
     delay: 0.6,
     duration: 11,
     yRange: [6, -6],
@@ -119,7 +119,7 @@ const FLOATERS = [
   },
   {
     id: 'ci',
-    top: '82%', left: '14%',
+    className: 'top-[82%] md:top-[82%] left-[4%] md:left-[14%]',
     delay: 1.2,
     duration: 7.2,
     yRange: [-12, 12],
@@ -137,8 +137,7 @@ const FLOATERS = [
 ]
 
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1]
-const PROFILE_IMAGE =
-  '/img.png'
+const PROFILE_IMAGE = '/img.png'
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@!%&'
 const TARGET = 'ENGINEER'
@@ -209,6 +208,14 @@ function useScramble(target: string, startDelay = 800) {
 export default function Hero() {
   const imageRef = useRef<HTMLDivElement>(null)
   const [isFlipped, setIsFlipped] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
   const { display, resolved } = useScramble(TARGET, 900)
 
   const mouseX = useMotionValue(0)
@@ -220,6 +227,7 @@ export default function Hero() {
   const rotateXVal = useTransform(smoothY, [-0.5, 0.5], [-10, 10])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (isMobile) return
     const rect = imageRef.current?.getBoundingClientRect()
     if (!rect) return
     const cx = rect.left + rect.width / 2
@@ -253,7 +261,7 @@ export default function Hero() {
         className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full"
         style={{
           background: 'radial-gradient(circle, rgba(235,77,109,0.10) 0%, transparent 70%)',
-          filter: 'blur(72px)',
+          filter: isMobile ? 'blur(30px)' : 'blur(72px)',
         }}
         animate={{ scale: [1, 1.14, 1], x: [0, 22, 0], y: [0, 18, 0] }}
         transition={{ duration: 10, ease: 'easeInOut', repeat: Infinity }}
@@ -278,11 +286,10 @@ export default function Hero() {
       />
 
       {/* ── Floating objects ── */}
-      {FLOATERS.map(({ id, top, left, right, delay, duration, yRange, rotate, content }) => (
+      {FLOATERS.map(({ id, className, delay, duration, yRange, rotate, content }) => (
         <motion.div
           key={id}
-          className="pointer-events-none absolute z-20 select-none"
-          style={{ top, left, right }}
+          className={`pointer-events-none absolute z-20 select-none ${className}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: delay + 1.2, ease: EASE }}
@@ -394,7 +401,7 @@ export default function Hero() {
       >
         <motion.div
           style={{ rotateX: rotateXVal, rotateY: rotateYVal, transformStyle: 'preserve-3d' }}
-          className="relative w-[220px] md:w-[320px] aspect-[3/4]"
+          className="relative w-[220px] md:w-[340px] aspect-[3/4]"
         >
           <motion.div
             className="relative w-full h-full"
@@ -412,7 +419,7 @@ export default function Hero() {
                 alt={`${profile.firstName} portrait`}
                 width={600}
                 height={800}
-                className="w-full h-full object-cover object-[50%_18%] scale-[1.18] grayscale contrast-125"
+                className="w-full h-full object-cover scale-110 grayscale"
                 unoptimized
                 priority
               />
