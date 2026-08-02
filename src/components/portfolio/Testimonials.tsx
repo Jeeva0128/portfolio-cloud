@@ -31,12 +31,16 @@ export default function Testimonials() {
                   <p className="text-xl md:text-2xl leading-relaxed text-white mb-7">
                     "{testimonial.body}"
                   </p>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-3 font-mono">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#eb4d6d] mb-3 font-mono">
                     Highlights
                   </p>
-                  <p className="text-sm md:text-base text-white/80 mb-7 font-mono leading-relaxed">
-                    {testimonial.highlights.map((highlight) => highlight).join(' • ')}
-                  </p>
+                  <div className="flex flex-wrap gap-2 mb-7">
+                    {testimonial.highlights.map((highlight) => (
+                      <span key={highlight} className="text-xs font-mono text-[#eb4d6d] bg-[#eb4d6d]/10 border border-[#eb4d6d]/20 px-3 py-1.5 rounded-full">
+                        {highlight}
+                      </span>
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <div className="w-12 h-[1px] bg-white/20 mb-6" />
