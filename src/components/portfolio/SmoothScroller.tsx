@@ -1,41 +1,56 @@
 'use client'
 
-import Lenis from '@studio-freight/lenis'
-import { useEffect, useRef, ReactNode } from 'react'
+import { ReactLenis, useLenis } from 'lenis/react'
+import { ReactNode } from 'react'
 
 export default function SmoothScroller({ children }: { children: ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null)
+  const lenis = useLenis()
 
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      smoothWheel: true,
-    })
+  const handleAnchorClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement
+    const anchor = target.closest('a')
+    if (!anchor) return
 
-    lenisRef.current = lenis
+    const href = anchor.getAttribute('href')
+    if (!href) return
 
-    document.documentElement.classList.add('lenis')
-    document.documentElement.classList.add('lenis-smooth')
-
-    let rafId: number
-
-    function raf(time: number) {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
+    let url: URL
+    try {
+      url = new URL(href, window.location.href)
+    } catch {
+      return
     }
 
-    rafId = requestAnimationFrame(raf)
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      lenis.destroy()
-      document.documentElement.classList.remove('lenis')
-      document.documentElement.classList.remove('lenis-smooth')
-      lenisRef.current = null
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) {
+      return
     }
-  }, [])
 
-  return <>{children}</>
+    if (!url.hash || url.hash.length <= 1) return
+
+    const targetElement = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+
+    if (targetElement && lenis) {
+      e.preventDefault()
+      lenis.scrollTo(targetElement, {
+        offset: 0,
+        duration: 1.2,
+      })
+      window.history.pushState(null, '', url.hash)
+    }
+  }
+
+  return (
+    <ReactLenis
+      root
+      options={{
+        duration: 1.2,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      }}
+    >
+      <div onClick={handleAnchorClick}>
+        {children}
+      </div>
+    </ReactLenis>
+  )
 }

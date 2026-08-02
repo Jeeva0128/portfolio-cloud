@@ -45,9 +45,9 @@ export default function Services() {
               <motion.div
                 whileHover={{ y: -4, boxShadow: '0 20px 40px rgba(0,0,0,0.18)' }}
                 transition={{ duration: 0.3, ease: EASE }}
-                className="bg-[#111] rounded-[20px] p-6 md:p-8 h-full flex flex-col"
+                className="bg-[#111] rounded-[24px] p-8 md:p-10 h-full flex flex-col"
               >
-                <h3 className="text-white text-xl md:text-2xl font-semibold font-archivo mb-6">
+                <h3 className="text-white text-2xl md:text-3xl font-semibold font-archivo mb-8">
                   {service.title}
                 </h3>
 
@@ -55,7 +55,7 @@ export default function Services() {
                   {service.items.map((item) => (
                     <li
                       key={item.name}
-                      className="text-white/70 text-sm md:text-base flex items-center gap-3"
+                      className="text-white/70 text-base md:text-lg flex items-center gap-3"
                     >
                       <span className="w-1.5 h-1.5 bg-[#eb4d6d] rounded-full shrink-0" />
                       {item.name}
@@ -68,7 +68,7 @@ export default function Services() {
                     {service.labels.map((label) => (
                       <span
                         key={label}
-                        className="text-[10px] md:text-xs text-white/40 border border-white/10 rounded-full px-3 py-1 uppercase tracking-wider"
+                        className="text-xs md:text-sm text-white/40 border border-white/10 rounded-full px-4 py-1.5 uppercase tracking-wider"
                       >
                         {label}
                       </span>

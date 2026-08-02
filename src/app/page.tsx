@@ -4,6 +4,7 @@ import SmoothScroller from '@/components/portfolio/SmoothScroller'
 import Navbar from '@/components/portfolio/Navbar'
 import Hero from '@/components/portfolio/Hero'
 import About from '@/components/portfolio/About'
+import TextReveal from '@/components/portfolio/TextReveal'
 import Services from '@/components/portfolio/Services'
 import Projects from '@/components/portfolio/Projects'
 import Testimonials from '@/components/portfolio/Testimonials'
@@ -19,6 +20,7 @@ export default function Home() {
         <main>
           <Hero />
           <About />
+          <TextReveal text="From idea to launch. We craft digital experiences that leave a lasting impression." />
           <Services />
           <Projects />
           <Testimonials />

@@ -31,7 +31,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setIsOpen(true)}
-            className="bg-white text-black rounded-lg px-2.5 py-1.5 flex items-center justify-center hover:bg-gray-100 transition-colors"
+            className="bg-[#111] text-white rounded-lg px-2.5 py-1.5 flex items-center justify-center hover:bg-black transition-colors"
             aria-label="Open menu"
           >
             <span className="font-bold text-sm leading-none select-none">•••</span>
