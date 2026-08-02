@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Jeevanandan K",
     images: [
       {
-        url: "/img.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Jeevanandan - Cloud Engineering Portfolio",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jeevanandan K | Cloud Engineer Portfolio",
     description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
-    images: ["/img.png"],
+    images: ["/og-image.png"],
   },
 }
 
