@@ -313,7 +313,7 @@ export default function Hero() {
       ))}
 
       {/* ─────────── Hero titles ─────────── */}
-      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[22vh] md:pt-[24vh] z-10 pointer-events-none text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[16vh] md:pt-[18vh] z-10 pointer-events-none text-center">
         <h1 aria-label="CLOUD ENGINEER" className="flex flex-col items-center">
           {/* "CLOUD" — staggered letter slide-up */}
           <div className="overflow-hidden" style={{ lineHeight: 0.88 }}>
@@ -392,7 +392,7 @@ export default function Hero() {
       <motion.div
         ref={imageRef}
         className="absolute left-1/2 -translate-x-1/2 z-[1]"
-        style={{ bottom: '8%', perspective: 1200 }}
+        style={{ bottom: '0%', perspective: 1200 }}
         initial={{ scale: 0.5, y: 114, opacity: 0 }}
         animate={{ scale: 1, y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: EASE, delay: 0.2 }}
@@ -401,7 +401,7 @@ export default function Hero() {
       >
         <motion.div
           style={{ rotateX: rotateXVal, rotateY: rotateYVal, transformStyle: 'preserve-3d' }}
-          className="relative w-[220px] md:w-[340px] aspect-[3/4]"
+          className="relative w-[260px] md:w-[420px] aspect-[3/4]"
         >
           <motion.div
             className="relative w-full h-full"
