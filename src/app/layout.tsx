@@ -16,11 +16,7 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Jeeva — Aspiring Cloud Engineer",
   description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/apple-touch-icon.png",
-  },
+
 }
 
 export default function RootLayout({

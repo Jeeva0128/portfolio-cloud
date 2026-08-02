@@ -27,15 +27,15 @@ export default function Projects() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {projects.map((project, index) => (
             <ScrollReveal key={project.title} delay={index * 0.1}>
               <motion.div
-                className="group bg-[#111] rounded-[20px] overflow-hidden cursor-pointer"
+                className="group bg-[#111] rounded-[24px] overflow-hidden cursor-pointer"
                 whileHover={{ scale: 1.02, boxShadow: '0 20px 40px rgba(0,0,0,0.15)' }}
                 transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={project.image}
                     alt={project.title}
@@ -44,14 +44,14 @@ export default function Projects() {
                     unoptimized
                   />
                 </div>
-                <div className="p-6">
+                <div className="p-7 md:p-8">
                   <h3
-                    className="text-white text-lg font-semibold"
+                    className="text-white text-xl md:text-2xl font-semibold"
                     style={{ fontFamily: 'var(--font-archivo)' }}
                   >
                     {project.title}
                   </h3>
-                  <p className="text-white/50 text-xs mt-1 uppercase tracking-wider">
+                  <p className="text-white/50 text-sm mt-2 uppercase tracking-wider">
                     {project.category}
                   </p>
                 </div>

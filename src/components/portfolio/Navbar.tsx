@@ -1,107 +1,408 @@
 'use client'
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { X } from 'lucide-react'
-import BrandLogo from './BrandLogo'
+import { useState, useRef, useEffect } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { navLinks } from '@/data/socials'
+import { profile } from '@/data/profile'
+
+const SPRING = { type: 'spring', stiffness: 480, damping: 38, mass: 0.8 }
+const SOFT   = { type: 'spring', stiffness: 360, damping: 32, mass: 0.9 }
 
 export default function Navbar() {
+  const [hovered, setHovered] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const prefersReducedMotion = useReducedMotion()
+  const navRef = useRef<HTMLDivElement>(null)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  // Track the active section based on scroll intersection
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px', // Trigger when section occupies the active middle portion of viewport
+      threshold: 0,
+    }
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id)
+        }
+      })
+    }
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions)
+    
+    // Target all sections mapped in navLinks
+    navLinks.forEach((link) => {
+      const id = link.href.replace('#', '')
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const fn = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', fn)
+    return () => document.removeEventListener('mousedown', fn)
+  }, [])
+
+  const handleLink = () => {
+    setIsOpen(false)
+    setHovered(false)
+  }
+
+  const handleDotsClick = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    setIsOpen((v) => !v)
+  }
+
+  const pillExpanded = hovered || isOpen
+
+  // Determine navbar theme based on the active section background
+  // The '#contact' section has a dark background (bg-[#111]). All other sections are light (bg-[#faf7f3]).
+  const isOverDarkBg = activeSection === 'contact'
+
+  // Dynamic values that transition beautifully via Framer Motion's animate prop
+  const theme = {
+    bg: isOverDarkBg ? 'rgba(250, 247, 243, 0.96)' : 'rgba(10, 10, 10, 0.94)',
+    border: isOverDarkBg ? 'rgba(17, 17, 17, 0.12)' : 'rgba(255, 255, 255, 0.09)',
+    text: isOverDarkBg ? '#111111' : '#ffffff',
+    shadow: isOverDarkBg
+      ? '0 8px 32px rgba(17, 17, 17, 0.08), 0 0 0 1px rgba(17, 17, 17, 0.04)'
+      : '0 8px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05)',
+    
+    // Controls/Buttons
+    btnBg: 'rgba(17, 17, 17, 0.96)',
+    btnBgActive: 'rgba(17, 17, 17, 0.96)',
+    btnBorder: 'rgba(255, 255, 255, 0.14)',
+    btnIcon: '#ffffff',
+
+    // Dropdown Panel
+    dropdownBg: isOverDarkBg ? 'rgba(250, 247, 243, 0.98)' : 'rgba(10, 10, 10, 0.96)',
+    dropdownBorder: isOverDarkBg ? 'rgba(17, 17, 17, 0.12)' : 'rgba(255, 255, 255, 0.09)',
+    dropdownDivider: isOverDarkBg ? 'rgba(17, 17, 17, 0.08)' : 'rgba(255, 255, 255, 0.07)',
+    dropdownShadow: isOverDarkBg
+      ? '0 20px 60px rgba(17, 17, 17, 0.12), 0 0 0 1px rgba(17, 17, 17, 0.04)'
+      : '0 20px 60px rgba(0, 0, 0, 0.40), 0 0 0 1px rgba(255, 255, 255, 0.05)',
+
+    // Links (Apple-style contrasting buttons: White pills on Black dropdown, Black pills on White dropdown)
+    linkBg: isOverDarkBg ? 'rgba(17, 17, 17, 0.96)' : 'rgba(255, 255, 255, 0.96)',
+    linkBgHover: isOverDarkBg ? 'rgba(17, 17, 17, 1)' : 'rgba(255, 255, 255, 1)',
+    linkBorder: isOverDarkBg ? 'rgba(17, 17, 17, 1)' : 'rgba(255, 255, 255, 1)',
+    linkText: isOverDarkBg ? '#ffffff' : '#111111',
+    linkIcon: isOverDarkBg ? 'rgba(255, 255, 255, 0.4)' : 'rgba(17, 17, 17, 0.4)',
+    linkIconHover: isOverDarkBg ? 'rgba(255, 255, 255, 0.8)' : 'rgba(17, 17, 17, 0.8)',
+
+    // Status Footer
+    statusText: isOverDarkBg ? 'rgba(17, 17, 17, 0.45)' : 'rgba(255, 255, 255, 0.38)',
+  }
 
   return (
-    <>
-      {/* Floating pill navbar */}
-      <motion.nav
-        className="fixed top-6 left-1/2 -translate-x-1/2 z-50"
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.25, 1, 0.5, 1], delay: 0.1 }}
+    <div
+      ref={navRef}
+      className="fixed top-5 left-1/2 z-50"
+      style={{ transform: 'translateX(-50%)' }}
+    >
+      {/* ── Island shell ── */}
+      <motion.div
+        initial={{ y: -28, opacity: 0, scale: 0.92 }}
+        animate={{ y: 0, opacity: 1, scale: 1 }}
+        transition={prefersReducedMotion ? { duration: 0 } : { ...SPRING, delay: 0.1 }}
       >
-        <div
-          className="flex items-center justify-between bg-[#111] rounded-full px-4 py-3 w-[360px] md:w-[440px]"
-          style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.15)' }}
+        <motion.div
+          onHoverStart={() => setHovered(true)}
+          onHoverEnd={() => { if (!isOpen) setHovered(false) }}
+          onClick={() => {
+            if (isMobile) {
+              const nextState = !isOpen
+              setIsOpen(nextState)
+              setHovered(nextState)
+            }
+          }}
+          animate={{
+            width: pillExpanded ? (isMobile ? 300 : 360) : (isMobile ? 150 : 180),
+            backgroundColor: theme.bg,
+            borderColor: theme.border,
+            boxShadow: theme.shadow,
+          }}
+          transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+          style={{
+            height: 64,
+            borderRadius: 9999,
+            backdropFilter: isMobile ? 'blur(8px)' : 'blur(20px)',
+            WebkitBackdropFilter: isMobile ? 'blur(8px)' : 'blur(20px)',
+            borderWidth: '1px',
+            borderStyle: 'solid',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '0 24px',
+            overflow: 'hidden',
+            position: 'relative',
+            cursor: 'default',
+          }}
         >
-          <BrandLogo
-            tone="dark"
-            className="gap-2"
-            iconClassName="w-8 h-8"
-            labelClassName="text-[0.72rem] text-white"
-          />
-
-          <button
-            onClick={() => setIsOpen(true)}
-            className="bg-white text-black rounded-lg px-2.5 py-1.5 flex items-center justify-center hover:bg-gray-100 transition-colors"
-            aria-label="Open menu"
+          {/* Brand label */}
+          <motion.span
+            layout="position"
+            animate={{ color: theme.text }}
+            transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+            style={{
+              fontFamily: 'var(--font-inter), Inter, sans-serif',
+              fontWeight: 700,
+              fontSize: '1.05rem',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              userSelect: 'none',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
           >
-            <span className="font-bold text-sm leading-none select-none">•••</span>
-          </button>
-        </div>
-      </motion.nav>
+            {profile.firstName}
+          </motion.span>
 
-      {/* Fullscreen overlay menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            className="fixed inset-0 z-50 bg-[#111] flex flex-col justify-center items-start px-6 sm:px-12 md:px-20 lg:px-32"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-          >
-            {/* Close button */}
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 sm:top-8 sm:right-8 md:top-10 md:right-10 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors"
-              aria-label="Close menu"
-            >
-              <X size={24} />
-            </button>
+          {/* Three-dots button – fades in when pill expands */}
+          <AnimatePresence>
+            {pillExpanded && (
+              <motion.button
+                key="dots-btn"
+                initial={{ opacity: 0, scale: 0.6, x: 10 }}
+                animate={{
+                  opacity: 1,
+                  scale: 1,
+                  x: 0,
+                }}
+                exit={{ opacity: 0, scale: 0.6, x: 8 }}
+                transition={prefersReducedMotion ? { duration: 0 } : { ...SPRING, delay: 0.05 }}
+                onClick={handleDotsClick}
+                whileHover={{ scale: 1.12 }}
+                whileTap={{ scale: 0.9 }}
+                aria-label={isOpen ? 'Close menu' : 'Open menu'}
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 9999,
+                  background: '#111111',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  color: '#ffffff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  cursor: 'pointer',
+                  outline: 'none',
+                  marginLeft: 12,
+                }}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {isOpen ? (
+                    <motion.svg
+                      key="x"
+                      width="13" height="13" viewBox="0 0 13 13" fill="none"
+                      initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+                      animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                      exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+                      transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+                    >
+                      <path d="M1.5 1.5L11.5 11.5M11.5 1.5L1.5 11.5"
+                        stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    </motion.svg>
+                  ) : (
+                    <motion.svg
+                      key="dots"
+                      width="16" height="4" viewBox="0 0 16 4" fill="none"
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.6 }}
+                      transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+                    >
+                      <circle cx="2" cy="2" r="2" fill="currentColor"/>
+                      <circle cx="8" cy="2" r="2" fill="currentColor"/>
+                      <circle cx="14" cy="2" r="2" fill="currentColor"/>
+                    </motion.svg>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </motion.div>
 
-            {/* Nav links */}
+        {/* ── Dropdown panel – slides down from pill ── */}
+        <AnimatePresence>
+          {isOpen && (
             <motion.div
-              className="flex flex-col gap-2"
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: {},
-                visible: {
-                  transition: {
-                    staggerChildren: 0.08,
-                    delayChildren: 0.15,
-                  },
-                },
+              key="dropdown"
+              initial={{ opacity: 0, y: -12, scaleY: 0.85, scaleX: 0.96 }}
+              animate={{
+                opacity: 1,
+                y: 0,
+                scaleY: 1,
+                scaleX: 1,
+                backgroundColor: theme.dropdownBg,
+                borderColor: theme.dropdownBorder,
+                boxShadow: theme.dropdownShadow,
+              }}
+              exit={{ opacity: 0, y: -10, scaleY: 0.85, scaleX: 0.96 }}
+              transition={prefersReducedMotion ? { duration: 0 } : SOFT}
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 8px)',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                transformOrigin: 'top center',
+                width: 260,
+                backdropFilter: 'blur(24px)',
+                WebkitBackdropFilter: 'blur(24px)',
+                borderWidth: '1px',
+                borderStyle: 'solid',
+                borderRadius: 22,
+                padding: '10px 10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 5,
               }}
             >
-              {navLinks.map((link) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight hover:text-white/70 transition-colors"
-                  style={{
-                    fontFamily:
-                      'var(--font-archivo), Archivo, sans-serif',
-                  }}
-                  variants={{
-                    hidden: { opacity: 0, y: 30 },
-                    visible: {
+              {/* Thin top divider line */}
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{
+                  scaleX: 1,
+                  backgroundColor: theme.dropdownDivider,
+                }}
+                exit={{ scaleX: 0 }}
+                transition={{ duration: 0.2 }}
+                style={{
+                  height: 1,
+                  borderRadius: 1,
+                  marginBottom: 5,
+                  transformOrigin: 'left',
+                }}
+              />
+
+              {navLinks.map((link, i) => {
+                const isActive = activeSection === link.href.replace('#', '')
+                
+                return (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={handleLink}
+                    initial={{ opacity: 0, x: -8, y: -4 }}
+                    animate={{
                       opacity: 1,
+                      x: 0,
                       y: 0,
-                      transition: {
-                        duration: 0.6,
-                        ease: [0.25, 1, 0.5, 1],
-                      },
-                    },
+                      backgroundColor: theme.linkBg,
+                      borderColor: theme.linkBorder,
+                      color: theme.linkText,
+                    }}
+                    exit={{ opacity: 0, x: -6, y: -3 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { ...SPRING, delay: 0.03 + i * 0.045 }
+                    }
+                    whileHover={{
+                      scale: 1.015,
+                      x: 2,
+                      transition: { duration: 0.15 },
+                    }}
+                    whileTap={{ scale: 0.97 }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 12px',
+                      borderRadius: 13,
+                      borderWidth: '1px',
+                      borderStyle: 'solid',
+                      fontFamily: 'var(--font-inter), Inter, sans-serif',
+                      fontWeight: isActive ? 700 : 500, // Make the active section link bold
+                      fontSize: '0.83rem',
+                      letterSpacing: '0.01em',
+                      textDecoration: 'none',
+                      cursor: 'pointer',
+                      boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+                    }}
+                  >
+                    <span className="flex items-center gap-2">
+                      {isActive && (
+                        // Active section bullet
+                        <motion.span
+                          layoutId="activeIndicator"
+                          className="w-1.5 h-1.5 rounded-full"
+                          style={{ backgroundColor: isOverDarkBg ? '#111' : '#eb4d6d' }}
+                        />
+                      )}
+                      {link.label}
+                    </span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                      style={{ opacity: isActive ? 0.8 : 0.35, flexShrink: 0, color: 'currentColor' }}>
+                      <path d="M2.5 6H9.5M6.5 3L9.5 6L6.5 9"
+                        stroke="currentColor" strokeWidth="1.5"
+                        strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </motion.a>
+                )
+              })}
+
+              {/* Status pulse */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ delay: prefersReducedMotion ? 0 : 0.25, duration: 0.2 }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 7,
+                  padding: '8px 12px 2px',
+                }}
+              >
+                <motion.span
+                  animate={{ scale: [1, 1.5, 1], opacity: [0.7, 1, 0.7] }}
+                  transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{
+                    width: 6, height: 6,
+                    borderRadius: '50%',
+                    background: '#4ade80',
+                    display: 'inline-block',
+                    flexShrink: 0,
+                  }}
+                />
+                <motion.span 
+                  animate={{ color: theme.statusText }}
+                  style={{
+                    fontFamily: 'var(--font-inter), Inter, sans-serif',
+                    fontSize: '0.68rem',
+                    letterSpacing: '0.04em',
+                    textTransform: 'uppercase',
+                    fontWeight: 500,
                   }}
                 >
-                  {link.label}
-                </motion.a>
-              ))}
+                  Available for work
+                </motion.span>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </div>
   )
 }

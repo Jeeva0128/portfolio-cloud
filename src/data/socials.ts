@@ -9,18 +9,18 @@ export const navLinks = [
 export const socials = [
   {
     name: 'GitHub',
-    href: 'https://github.com/your-username',
+    href: 'https://github.com/Jeeva0128',
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/your-profile',
+    href: 'https://www.linkedin.com/in/jeevanandan-cloud/',
   },
   {
     name: 'Email',
-    href: 'mailto:your@email.com',
+    href: 'mailto:jeevanandan5451@gmail.com',
   },
   {
-    name: 'Resume',
-    href: '/resume.pdf',
+    name: 'Dev.to',
+    href: 'https://dev.to/jeeva0128',
   },
 ]
