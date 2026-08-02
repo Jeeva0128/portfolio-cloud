@@ -14,9 +14,9 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jeevanandan.me"),
   title: "Jeeva — Aspiring Cloud Engineer",
   description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
-
 }
 
 export default function RootLayout({
