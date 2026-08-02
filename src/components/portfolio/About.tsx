@@ -14,10 +14,9 @@ export default function About() {
   return (
     <section id="about" className="relative py-32 md:py-48 px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl mx-auto">
-        {/* Greeting */}
         <ScrollReveal>
           <p
-            className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-none"
+            className="text-4xl md:text-6xl font-bold mb-6 md:mb-10 leading-tight tracking-tight"
             style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif' }}
           >
             {profile.greeting}
@@ -28,7 +27,7 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-12 items-center">
           {/* Left column: intro text */}
           <ScrollReveal delay={0.1}>
-            <p className="font-semibold text-xl md:text-2xl leading-relaxed">
+            <p className="font-semibold text-2xl md:text-3xl leading-relaxed tracking-tight">
               {profile.intro}
             </p>
           </ScrollReveal>
@@ -54,7 +53,7 @@ export default function About() {
 
           {/* Right column: description text */}
           <ScrollReveal delay={0.3}>
-            <p className="text-base md:text-lg text-[#111]/60 leading-relaxed">
+            <p className="text-lg md:text-xl text-[#111]/90 leading-relaxed font-medium">
               {profile.description}
             </p>
           </ScrollReveal>
