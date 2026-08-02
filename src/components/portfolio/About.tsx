@@ -6,8 +6,7 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 
-const PROFILE_IMAGE =
-  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&h=800&fit=crop&crop=face'
+const PROFILE_IMAGE = '/img.png'
 
 const EASE: [number, number, number, number] = [0.25, 1, 0.5, 1]
 
@@ -18,7 +17,7 @@ export default function About() {
         {/* Greeting */}
         <ScrollReveal>
           <p
-            className="text-3xl md:text-5xl font-bold mb-12 md:mb-20 leading-none"
+            className="text-3xl md:text-5xl font-bold mb-4 md:mb-6 leading-none"
             style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif' }}
           >
             {profile.greeting}
@@ -26,7 +25,7 @@ export default function About() {
         </ScrollReveal>
 
         {/* 3-column editorial layout: text - image - text */}
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-10 md:gap-16 items-end">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-12 items-center">
           {/* Left column: intro text */}
           <ScrollReveal delay={0.1}>
             <p className="font-semibold text-xl md:text-2xl leading-relaxed">
@@ -37,7 +36,7 @@ export default function About() {
           {/* Center column: portrait image */}
           <ScrollReveal delay={0.2}>
             <motion.div
-              className="relative w-[200px] md:w-[300px] aspect-[3/4] rounded-[20px] overflow-hidden -order-1 md:order-2 mx-auto md:mx-0"
+              className="relative w-[240px] md:w-[380px] aspect-[3/4] rounded-[20px] overflow-hidden -order-1 md:order-2 mx-auto md:mx-0"
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-50px' }}
@@ -47,7 +46,7 @@ export default function About() {
                 src={PROFILE_IMAGE}
                 alt={`${profile.firstName} portrait`}
                 fill
-                className="object-cover"
+                className="object-cover scale-110"
                 unoptimized
               />
             </motion.div>
