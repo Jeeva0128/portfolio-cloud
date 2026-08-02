@@ -4,6 +4,7 @@ import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion'
 import { useRef, useState, useEffect } from 'react'
 import { profile } from '@/data/profile'
 import Image from 'next/image'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
 // ── Floating objects configuration ──
 const FLOATERS = [
@@ -145,9 +146,13 @@ const TARGET = 'ENGINEER'
 // ── Scramble decode hook ──
 // Each letter starts as a random char and "resolves" into the real letter
 // with a staggered delay proportional to its index.
-function useScramble(target: string, startDelay = 800) {
+// Mobile: faster interval (80ms vs 50ms) and shorter scramble (250ms vs 420ms)
+function useScramble(target: string, startDelay = 800, isMobile = false) {
   const [display, setDisplay] = useState(() => Array(target.length).fill(''))
   const [resolved, setResolved] = useState(() => Array(target.length).fill(false))
+
+  const scrambleInterval = isMobile ? 80 : 50
+  const scrambleDuration = isMobile ? 250 : 420
 
   useEffect(() => {
     const timers = new Set<ReturnType<typeof setTimeout>>()
@@ -168,20 +173,20 @@ function useScramble(target: string, startDelay = 800) {
       const scrambleStart = startDelay + i * 80
 
       registerTimeout(() => {
-        const scrambleInterval = setInterval(() => {
+        const interval = setInterval(() => {
           setDisplay(prev => {
             const next = [...prev]
             next[i] = CHARS[Math.floor(Math.random() * CHARS.length)]
             return next
           })
-        }, 50)
+        }, scrambleInterval)
 
-        intervals.add(scrambleInterval)
+        intervals.add(interval)
 
-        // After scrambling for ~400ms, resolve to the real letter
+        // After scrambling, resolve to the real letter
         registerTimeout(() => {
-          clearInterval(scrambleInterval)
-          intervals.delete(scrambleInterval)
+          clearInterval(interval)
+          intervals.delete(interval)
           setDisplay(prev => {
             const next = [...prev]
             next[i] = letter
@@ -192,7 +197,7 @@ function useScramble(target: string, startDelay = 800) {
             next[i] = true
             return next
           })
-        }, 420)
+        }, scrambleDuration)
       }, scrambleStart)
     })
 
@@ -200,7 +205,7 @@ function useScramble(target: string, startDelay = 800) {
       timers.forEach(clearTimeout)
       intervals.forEach(clearInterval)
     }
-  }, [target, startDelay])
+  }, [target, startDelay, scrambleInterval, scrambleDuration])
 
   return { display, resolved }
 }
@@ -208,15 +213,9 @@ function useScramble(target: string, startDelay = 800) {
 export default function Hero() {
   const imageRef = useRef<HTMLDivElement>(null)
   const [isFlipped, setIsFlipped] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
+  const { isMobile } = useMobilePerf()
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768)
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
-  const { display, resolved } = useScramble(TARGET, 900)
+  const { display, resolved } = useScramble(TARGET, 900, isMobile)
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -253,27 +252,29 @@ export default function Hero() {
     <section
       id="home"
       className="relative min-h-screen w-full overflow-hidden"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseMove={isMobile ? undefined : handleMouseMove}
+      onMouseLeave={isMobile ? undefined : handleMouseLeave}
     >
-      {/* ── Ambient glow orbs ── */}
+      {/* ── Ambient glow orbs ──
+          Mobile: reduced blur, NO infinite animation (static glow).
+          Desktop: full blur + infinite scale/translate loop. */}
       <motion.div
         className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full"
         style={{
           background: 'radial-gradient(circle, rgba(235,77,109,0.10) 0%, transparent 70%)',
           filter: isMobile ? 'blur(30px)' : 'blur(72px)',
         }}
-        animate={{ scale: [1, 1.14, 1], x: [0, 22, 0], y: [0, 18, 0] }}
-        transition={{ duration: 10, ease: 'easeInOut', repeat: Infinity }}
+        animate={isMobile ? undefined : { scale: [1, 1.14, 1], x: [0, 22, 0], y: [0, 18, 0] }}
+        transition={isMobile ? undefined : { duration: 10, ease: 'easeInOut', repeat: Infinity }}
       />
       <motion.div
         className="pointer-events-none absolute top-1/3 -right-24 w-[400px] h-[400px] rounded-full"
         style={{
           background: 'radial-gradient(circle, rgba(100,160,255,0.09) 0%, transparent 70%)',
-          filter: 'blur(80px)',
+          filter: isMobile ? 'blur(30px)' : 'blur(80px)',
         }}
-        animate={{ scale: [1, 1.09, 1], x: [0, -20, 0], y: [0, 24, 0] }}
-        transition={{ duration: 12, ease: 'easeInOut', repeat: Infinity, delay: 2.5 }}
+        animate={isMobile ? undefined : { scale: [1, 1.09, 1], x: [0, -20, 0], y: [0, 24, 0] }}
+        transition={isMobile ? undefined : { duration: 12, ease: 'easeInOut', repeat: Infinity, delay: 2.5 }}
       />
 
       {/* ── Dot grid texture ── */}
@@ -285,7 +286,9 @@ export default function Hero() {
         }}
       />
 
-      {/* ── Floating objects ── */}
+      {/* ── Floating objects ──
+          Mobile: simple fade-in, NO infinite y/rotate loops (static after entry).
+          Desktop: full infinite floating animation. */}
       {FLOATERS.map(({ id, className, delay, duration, yRange, rotate, content }) => (
         <motion.div
           key={id}
@@ -294,26 +297,32 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: delay + 1.2, ease: EASE }}
         >
-          <motion.div
-            animate={{
-              y: yRange,
-              rotate,
-            }}
-            transition={{
-              duration,
-              ease: 'easeInOut',
-              repeat: Infinity,
-              repeatType: 'mirror',
-              delay,
-            }}
-          >
-            {content}
-          </motion.div>
+          {isMobile ? (
+            // Mobile: static — no infinite animation loop
+            <div>{content}</div>
+          ) : (
+            // Desktop: full infinite floating animation
+            <motion.div
+              animate={{
+                y: yRange,
+                rotate,
+              }}
+              transition={{
+                duration,
+                ease: 'easeInOut',
+                repeat: Infinity,
+                repeatType: 'mirror',
+                delay,
+              }}
+            >
+              {content}
+            </motion.div>
+          )}
         </motion.div>
       ))}
 
       {/* ─────────── Hero titles ─────────── */}
-      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[12vh] md:pt-[14vh] z-10 pointer-events-none text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[26vh] md:pt-[14vh] z-10 pointer-events-none text-center">
         <h1 aria-label="CLOUD ENGINEER" className="flex flex-col items-center">
           {/* "CLOUD" — staggered letter slide-up */}
           <div className="overflow-hidden" style={{ lineHeight: 0.88 }}>
@@ -388,73 +397,83 @@ export default function Hero() {
         </motion.p>
       </div>
 
-      {/* ─────────── Profile image ─────────── */}
+      {/* ─────────── Profile image ─────────── 
+          Mobile: no 3D perspective, no tilt, no flip. Simple fade-in.
+          Desktop: full 3D perspective + mouse-tracked tilt + hover flip. */}
       <motion.div
         ref={imageRef}
         className="absolute left-1/2 -translate-x-1/2 z-[1]"
-        style={{ bottom: '0%', perspective: 1200 }}
+        style={{ bottom: isMobile ? '22%' : '0%', perspective: isMobile ? undefined : 1200 }}
         initial={{ scale: 0.5, y: 114, opacity: 0 }}
         animate={{ scale: 1, y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: EASE, delay: 0.2 }}
-        onMouseEnter={() => setIsFlipped(true)}
-        onMouseLeave={() => setIsFlipped(false)}
+        onMouseEnter={isMobile ? undefined : () => setIsFlipped(true)}
+        onMouseLeave={isMobile ? undefined : () => setIsFlipped(false)}
       >
         <motion.div
-          style={{ rotateX: rotateXVal, rotateY: rotateYVal, transformStyle: 'preserve-3d' }}
+          style={isMobile
+            ? undefined
+            : { rotateX: rotateXVal, rotateY: rotateYVal, transformStyle: 'preserve-3d' }
+          }
           className="relative w-[240px] md:w-[280px] lg:w-[min(380px,40vh)] aspect-[3/4]"
         >
           <motion.div
             className="relative w-full h-full"
-            style={{ transformStyle: 'preserve-3d' }}
-            animate={{ rotateY: isFlipped ? 180 : 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
+            style={isMobile ? undefined : { transformStyle: 'preserve-3d' }}
+            animate={isMobile ? undefined : { rotateY: isFlipped ? 180 : 0 }}
+            transition={isMobile ? undefined : { duration: 0.6, ease: EASE }}
           >
             {/* Front face */}
             <div
               className="absolute inset-0 rounded-[20px] overflow-hidden bg-[#111]"
-              style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
+              style={isMobile
+                ? undefined
+                : { backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }
+              }
             >
               <Image
                 src={PROFILE_IMAGE}
                 alt={`${profile.firstName} portrait`}
                 width={600}
                 height={800}
+                sizes="(max-width: 768px) 240px, (max-width: 1024px) 280px, 380px"
                 className="w-full h-full object-cover scale-110 grayscale"
-                unoptimized
                 priority
               />
             </div>
 
-            {/* Back face */}
-            <div
-              className="absolute inset-0 rounded-[20px] overflow-hidden bg-[#111] flex flex-col items-center justify-center text-white p-4"
-              style={{
-                backfaceVisibility: 'hidden',
-                WebkitBackfaceVisibility: 'hidden',
-                transform: 'rotateY(180deg)',
-              }}
-            >
-              <div className="mb-4 h-12" aria-hidden="true" />
-              <p
-                className="text-2xl md:text-3xl font-black uppercase tracking-tight"
-                style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif' }}
+            {/* Back face — desktop only */}
+            {!isMobile && (
+              <div
+                className="absolute inset-0 rounded-[20px] overflow-hidden bg-[#111] flex flex-col items-center justify-center text-white p-4"
+                style={{
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                  transform: 'rotateY(180deg)',
+                }}
               >
-                {profile.name}
-              </p>
-              <div className="w-8 h-px bg-white/30 my-3" aria-hidden />
-              <p
-                className="text-[10px] md:text-xs opacity-70 text-center uppercase tracking-wider"
-                style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-              >
-                {profile.role}
-              </p>
-              <p
-                className="text-[10px] md:text-xs opacity-50 mt-3 text-center"
-                style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
-              >
-                Based in {profile.location}
-              </p>
-            </div>
+                <div className="mb-4 h-12" aria-hidden="true" />
+                <p
+                  className="text-2xl md:text-3xl font-black uppercase tracking-tight"
+                  style={{ fontFamily: 'var(--font-archivo), Archivo, sans-serif' }}
+                >
+                  {profile.name}
+                </p>
+                <div className="w-8 h-px bg-white/30 my-3" aria-hidden />
+                <p
+                  className="text-[10px] md:text-xs opacity-70 text-center uppercase tracking-wider"
+                  style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
+                >
+                  {profile.role}
+                </p>
+                <p
+                  className="text-[10px] md:text-xs opacity-50 mt-3 text-center"
+                  style={{ fontFamily: 'var(--font-inter), Inter, sans-serif' }}
+                >
+                  Based in {profile.location}
+                </p>
+              </div>
+            )}
           </motion.div>
         </motion.div>
       </motion.div>

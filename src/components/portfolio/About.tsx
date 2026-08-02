@@ -45,8 +45,8 @@ export default function About() {
                 src={PROFILE_IMAGE}
                 alt={`${profile.firstName} portrait`}
                 fill
+                sizes="(max-width: 768px) 240px, 380px"
                 className="object-cover scale-110"
-                unoptimized
               />
             </motion.div>
           </ScrollReveal>

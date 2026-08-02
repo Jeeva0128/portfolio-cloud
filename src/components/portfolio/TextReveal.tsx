@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/utils'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
 interface WordProps {
   children: string
@@ -44,6 +45,7 @@ function Word({ children, range, progress, prefersReducedMotion, isAccent }: Wor
 export default function TextReveal({ text }: { text: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion()
+  const { isMobile } = useMobilePerf()
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -53,9 +55,9 @@ export default function TextReveal({ text }: { text: string }) {
   const words = text.split(' ')
 
   return (
-    // Tall outer wrapper — its height creates the scroll distance
-    // for the sticky child to animate through
-    <div ref={containerRef} className="relative" style={{ height: '140vh' }}>
+    // Mobile: shorter scroll distance (120vh vs 140vh) for quicker reveal
+    // and less time spent with the sticky container consuming GPU compositing.
+    <div ref={containerRef} className="relative" style={{ height: isMobile ? '120vh' : '140vh' }}>
       {/* Sticky inner container — pinned to viewport center while scrolling */}
       <div className="sticky top-0 h-[70vh] md:h-[80vh] flex items-center select-none px-6 sm:px-10 md:px-14 lg:px-20">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-inter font-extrabold leading-[1.1] tracking-tight flex flex-wrap justify-start w-full">

@@ -6,8 +6,11 @@ import { blogPosts } from '@/data/blog'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
 export default function Blog() {
+  const { isMobile } = useMobilePerf()
+
   return (
     <section id="blog" className="py-24 md:py-40 px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl mx-auto">
@@ -23,7 +26,8 @@ export default function Blog() {
             <ScrollReveal key={post.title} delay={index * 0.1}>
               <motion.div
                 className="group bg-[#111] rounded-[20px] overflow-hidden cursor-pointer"
-                whileHover={{ scale: 1.02, boxShadow: '0 20px 40px rgba(0,0,0,0.15)' }}
+                // Disable whileHover on mobile — no hover on touch devices
+                whileHover={isMobile ? undefined : { scale: 1.02, boxShadow: '0 20px 40px rgba(0,0,0,0.15)' }}
                 transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -31,8 +35,8 @@ export default function Blog() {
                     src={post.image}
                     alt={post.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    unoptimized
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#111]/80 to-transparent" />
                   <div className="absolute bottom-0 p-6 md:p-8">

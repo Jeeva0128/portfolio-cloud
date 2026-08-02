@@ -6,8 +6,11 @@ import AnimatedText from './AnimatedText'
 import { projects } from '@/data/projects'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
 export default function Projects() {
+  const { isMobile } = useMobilePerf()
+
   return (
     <section id="projects" className="py-24 md:py-40 px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl mx-auto">
@@ -32,7 +35,8 @@ export default function Projects() {
             <ScrollReveal key={project.title} delay={index * 0.1}>
               <motion.div
                 className="group bg-[#111] rounded-[24px] overflow-hidden cursor-pointer"
-                whileHover={{ scale: 1.02, boxShadow: '0 20px 40px rgba(0,0,0,0.15)' }}
+                // Disable whileHover on mobile — no hover on touch devices
+                whileHover={isMobile ? undefined : { scale: 1.02, boxShadow: '0 20px 40px rgba(0,0,0,0.15)' }}
                 transition={{ duration: 0.3, ease: [0.25, 1, 0.5, 1] }}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -40,8 +44,8 @@ export default function Projects() {
                     src={project.image}
                     alt={project.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    unoptimized
                   />
                 </div>
                 <div className="p-7 md:p-8">

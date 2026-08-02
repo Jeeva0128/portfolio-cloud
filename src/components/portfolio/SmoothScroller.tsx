@@ -2,8 +2,23 @@
 
 import { ReactLenis, useLenis } from '@studio-freight/react-lenis'
 import { ReactNode } from 'react'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
 export default function SmoothScroller({ children }: { children: ReactNode }) {
+  const { isCoarse } = useMobilePerf()
+
+  // On touch devices, skip Lenis entirely.
+  // Lenis runs a continuous requestAnimationFrame loop to override
+  // native scroll physics. On mobile, native momentum scrolling is
+  // already smooth and more performant — the rAF loop is pure overhead.
+  if (isCoarse) {
+    return <>{children}</>
+  }
+
+  return <LenisScroller>{children}</LenisScroller>
+}
+
+function LenisScroller({ children }: { children: ReactNode }) {
   const lenis = useLenis()
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLDivElement>) => {

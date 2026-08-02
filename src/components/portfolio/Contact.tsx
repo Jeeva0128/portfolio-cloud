@@ -65,7 +65,7 @@ export default function Contact() {
     >
       {/* Background watermark */}
       <div
-        className="absolute bottom-0 right-0 text-[200px] md:text-[300px] font-black text-white/[0.03] leading-none pointer-events-none select-none"
+        className="absolute bottom-0 right-0 text-[120px] md:text-[300px] font-black text-white/[0.03] leading-none pointer-events-none select-none"
         style={{ fontFamily: 'var(--font-archivo)' }}
       >
         {profile.name}
@@ -116,6 +116,7 @@ export default function Contact() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-white/20 focus:border-[#eb4d6d] focus:outline-none transition-colors"
+                    style={{ touchAction: 'manipulation' }}
                   />
                 </div>
               </ScrollReveal>
@@ -130,6 +131,7 @@ export default function Contact() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white placeholder:text-white/20 focus:border-[#eb4d6d] focus:outline-none transition-colors"
+                    style={{ touchAction: 'manipulation' }}
                   />
                 </div>
               </ScrollReveal>
@@ -143,6 +145,7 @@ export default function Contact() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 h-32 resize-none text-white placeholder:text-white/20 focus:border-[#eb4d6d] focus:outline-none transition-colors"
+                    style={{ touchAction: 'manipulation' }}
                   />
                 </div>
               </ScrollReveal>

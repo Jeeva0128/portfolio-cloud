@@ -4,9 +4,15 @@ import { useState, useRef, useEffect } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { navLinks } from '@/data/socials'
 import { profile } from '@/data/profile'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
+// Desktop: snappier springs for crisp hover interactions
 const SPRING = { type: 'spring', stiffness: 480, damping: 38, mass: 0.8 }
 const SOFT   = { type: 'spring', stiffness: 360, damping: 32, mass: 0.9 }
+
+// Mobile: lighter springs — fewer physics calculations per frame
+const SPRING_MOBILE = { type: 'spring', stiffness: 300, damping: 25, mass: 0.8 }
+const SOFT_MOBILE   = { type: 'spring', stiffness: 280, damping: 28, mass: 0.9 }
 
 export default function Navbar() {
   const [hovered, setHovered] = useState(false)
@@ -14,14 +20,11 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home')
   const prefersReducedMotion = useReducedMotion()
   const navRef = useRef<HTMLDivElement>(null)
-  const [isMobile, setIsMobile] = useState(false)
+  const { isMobile } = useMobilePerf()
 
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768)
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
+  // Pick spring config based on device
+  const spring = isMobile ? SPRING_MOBILE : SPRING
+  const soft = isMobile ? SOFT_MOBILE : SOFT
 
   // Track the active section based on scroll intersection
   useEffect(() => {
@@ -116,14 +119,19 @@ export default function Navbar() {
   return (
     <div
       ref={navRef}
-      className="fixed top-5 left-1/2 z-50"
-      style={{ transform: 'translateX(-50%)' }}
+      className="fixed z-50"
+      style={{
+        // Centered with safe-area support for notch/Dynamic Island devices
+        top: `max(20px, env(safe-area-inset-top, 20px))`,
+        left: '50%',
+        transform: 'translateX(-50%)',
+      }}
     >
       {/* ── Island shell ── */}
       <motion.div
         initial={{ y: -28, opacity: 0, scale: 0.92 }}
         animate={{ y: 0, opacity: 1, scale: 1 }}
-        transition={prefersReducedMotion ? { duration: 0 } : { ...SPRING, delay: 0.1 }}
+        transition={prefersReducedMotion ? { duration: 0 } : { ...spring, delay: 0.1 }}
       >
         <motion.div
           onHoverStart={() => setHovered(true)}
@@ -136,15 +144,16 @@ export default function Navbar() {
             }
           }}
           animate={{
-            width: pillExpanded ? (isMobile ? 300 : 360) : (isMobile ? 150 : 180),
+            width: pillExpanded ? (isMobile ? 220 : 360) : (isMobile ? 116 : 180),
             backgroundColor: theme.bg,
             borderColor: theme.border,
             boxShadow: theme.shadow,
           }}
-          transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+          transition={prefersReducedMotion ? { duration: 0 } : spring}
           style={{
-            height: 64,
+            height: isMobile ? 48 : 64,
             borderRadius: 9999,
+            // Mobile: reduced blur for performance (8px vs 20px)
             backdropFilter: isMobile ? 'blur(8px)' : 'blur(20px)',
             WebkitBackdropFilter: isMobile ? 'blur(8px)' : 'blur(20px)',
             borderWidth: '1px',
@@ -152,21 +161,23 @@ export default function Navbar() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '0 24px',
+            padding: isMobile ? '0 16px' : '0 24px',
             overflow: 'hidden',
             position: 'relative',
             cursor: 'default',
+            // Instant tap response on mobile — eliminates 300ms tap delay
+            touchAction: 'manipulation',
           }}
         >
           {/* Brand label */}
           <motion.span
             layout="position"
             animate={{ color: theme.text }}
-            transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+            transition={prefersReducedMotion ? { duration: 0 } : spring}
             style={{
               fontFamily: 'var(--font-inter), Inter, sans-serif',
               fontWeight: 700,
-              fontSize: '1.05rem',
+              fontSize: isMobile ? '0.9rem' : '1.05rem',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
               userSelect: 'none',
@@ -189,14 +200,15 @@ export default function Navbar() {
                   x: 0,
                 }}
                 exit={{ opacity: 0, scale: 0.6, x: 8 }}
-                transition={prefersReducedMotion ? { duration: 0 } : { ...SPRING, delay: 0.05 }}
+                transition={prefersReducedMotion ? { duration: 0 } : { ...spring, delay: 0.05 }}
                 onClick={handleDotsClick}
-                whileHover={{ scale: 1.12 }}
+                whileHover={isMobile ? undefined : { scale: 1.12 }}
                 whileTap={{ scale: 0.9 }}
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 style={{
-                  width: 44,
-                  height: 44,
+                  // Touch target
+                  width: isMobile ? 36 : 44,
+                  height: isMobile ? 36 : 44,
                   borderRadius: 9999,
                   background: '#111111',
                   border: '1px solid rgba(255,255,255,0.2)',
@@ -208,6 +220,7 @@ export default function Navbar() {
                   cursor: 'pointer',
                   outline: 'none',
                   marginLeft: 12,
+                  touchAction: 'manipulation',
                 }}
               >
                 <AnimatePresence mode="wait" initial={false}>
@@ -218,7 +231,7 @@ export default function Navbar() {
                       initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
                       animate={{ opacity: 1, rotate: 0, scale: 1 }}
                       exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
-                      transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+                      transition={prefersReducedMotion ? { duration: 0 } : spring}
                     >
                       <path d="M1.5 1.5L11.5 11.5M11.5 1.5L1.5 11.5"
                         stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
@@ -230,7 +243,7 @@ export default function Navbar() {
                       initial={{ opacity: 0, scale: 0.6 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.6 }}
-                      transition={prefersReducedMotion ? { duration: 0 } : SPRING}
+                      transition={prefersReducedMotion ? { duration: 0 } : spring}
                     >
                       <circle cx="2" cy="2" r="2" fill="currentColor"/>
                       <circle cx="8" cy="2" r="2" fill="currentColor"/>
@@ -246,33 +259,32 @@ export default function Navbar() {
         {/* ── Dropdown panel – slides down from pill ── */}
         <AnimatePresence>
           {isOpen && (
-            <motion.div
-              key="dropdown"
-              initial={{ opacity: 0, y: -12, scaleY: 0.85, scaleX: 0.96 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scaleY: 1,
-                scaleX: 1,
-                backgroundColor: theme.dropdownBg,
-                borderColor: theme.dropdownBorder,
-                boxShadow: theme.dropdownShadow,
-              }}
-              exit={{ opacity: 0, y: -10, scaleY: 0.85, scaleX: 0.96 }}
-              transition={prefersReducedMotion ? { duration: 0 } : SOFT}
-              style={{
-                position: 'absolute',
-                top: 'calc(100% + 8px)',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                transformOrigin: 'top center',
-                width: 260,
-                backdropFilter: 'blur(24px)',
-                WebkitBackdropFilter: 'blur(24px)',
+            <div style={{ position: 'absolute', top: 'calc(100% + 8px)', left: '50%', transform: 'translateX(-50%)', zIndex: 10 }}>
+              <motion.div
+                key="dropdown"
+                initial={{ opacity: 0, y: -12, scaleY: 0.85, scaleX: 0.96 }}
+                animate={{
+                  opacity: 1,
+                  y: 0,
+                  scaleY: 1,
+                  scaleX: 1,
+                  backgroundColor: theme.dropdownBg,
+                  borderColor: theme.dropdownBorder,
+                  boxShadow: theme.dropdownShadow,
+                }}
+                exit={{ opacity: 0, y: -10, scaleY: 0.85, scaleX: 0.96 }}
+                transition={prefersReducedMotion ? { duration: 0 } : soft}
+                style={{
+                  transformOrigin: 'top center',
+                // Responsive dropdown: matches dynamic island expanded width on mobile
+                width: isMobile ? 220 : 260,
+                // Mobile: reduced blur for performance
+                backdropFilter: isMobile ? 'blur(12px)' : 'blur(24px)',
+                WebkitBackdropFilter: isMobile ? 'blur(12px)' : 'blur(24px)',
                 borderWidth: '1px',
                 borderStyle: 'solid',
                 borderRadius: 22,
-                padding: '10px 10px 12px',
+                padding: isMobile ? '8px 8px 10px' : '10px 10px 12px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 5,
@@ -316,9 +328,9 @@ export default function Navbar() {
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { ...SPRING, delay: 0.03 + i * 0.045 }
+                        : { ...spring, delay: 0.03 + i * 0.045 }
                     }
-                    whileHover={{
+                    whileHover={isMobile ? undefined : {
                       scale: 1.015,
                       x: 2,
                       transition: { duration: 0.15 },
@@ -328,17 +340,22 @@ export default function Navbar() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      padding: '10px 12px',
+                      // Mobile: slightly tighter padding to fit the smaller dropdown
+                      padding: isMobile ? '8px 12px' : '10px 12px',
                       borderRadius: 13,
                       borderWidth: '1px',
                       borderStyle: 'solid',
                       fontFamily: 'var(--font-inter), Inter, sans-serif',
                       fontWeight: isActive ? 700 : 500, // Make the active section link bold
-                      fontSize: '0.83rem',
+                      fontSize: isMobile ? '0.75rem' : '0.83rem',
                       letterSpacing: '0.01em',
                       textDecoration: 'none',
                       cursor: 'pointer',
                       boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
+                      // Instant tap on mobile
+                      touchAction: 'manipulation',
+                      // Scale down touch target height slightly to match aesthetic
+                      minHeight: isMobile ? 38 : undefined,
                     }}
                   >
                     <span className="flex items-center gap-2">
@@ -390,7 +407,7 @@ export default function Navbar() {
                   animate={{ color: theme.statusText }}
                   style={{
                     fontFamily: 'var(--font-inter), Inter, sans-serif',
-                    fontSize: '0.68rem',
+                    fontSize: isMobile ? '0.6rem' : '0.68rem',
                     letterSpacing: '0.04em',
                     textTransform: 'uppercase',
                     fontWeight: 500,
@@ -399,7 +416,8 @@ export default function Navbar() {
                   Available for work
                 </motion.span>
               </motion.div>
-            </motion.div>
+              </motion.div>
+            </div>
           )}
         </AnimatePresence>
       </motion.div>

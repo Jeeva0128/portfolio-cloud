@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from 'framer-motion'
 import { ElementType } from 'react'
+import { useMobilePerf } from '@/hooks/useMobilePerf'
 
 interface AnimatedTextProps {
   text: string
@@ -23,6 +24,20 @@ const wordVariants: Variants = {
   },
 }
 
+// Mobile: faster word reveal for snappier visual completion
+const wordVariantsMobile: Variants = {
+  hidden: {
+    y: '100%',
+  },
+  visible: {
+    y: '0%',
+    transition: {
+      duration: 0.5,
+      ease: [0.25, 1, 0.5, 1],
+    },
+  },
+}
+
 export default function AnimatedText({
   text,
   className,
@@ -30,12 +45,14 @@ export default function AnimatedText({
   as: Tag = 'p',
 }: AnimatedTextProps) {
   const words = text.split(' ')
+  const { isMobile } = useMobilePerf()
 
   const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.05,
+        // Mobile: faster stagger (0.03s vs 0.05s) for fewer overlapping animation frames
+        staggerChildren: isMobile ? 0.03 : 0.05,
         delayChildren: delay,
       },
     },
@@ -59,7 +76,7 @@ export default function AnimatedText({
           }}
         >
           <motion.span
-            variants={wordVariants}
+            variants={isMobile ? wordVariantsMobile : wordVariants}
             style={{ display: 'inline-block' }}
           >
             {word}

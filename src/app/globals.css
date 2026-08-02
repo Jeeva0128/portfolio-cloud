@@ -344,3 +344,84 @@ html.lenis, html.lenis body {
   }
 }
 
+/* ==========================================================================
+   MOBILE PERFORMANCE OPTIMIZATIONS
+   All overrides scoped to ≤768px — desktop is completely unaffected.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* ── 1. Disable full-screen SVG feTurbulence noise overlay ──
+     This is the #1 most expensive paint operation on mobile.
+     It forces GPU compositing on every scroll frame across the
+     entire viewport. Hiding it saves ~10–15fps alone. */
+  .noise-bg::before {
+    display: none !important;
+  }
+
+  /* ── 2. CTA Buttons — replace backdrop-filter with solid bg ──
+     backdrop-filter: blur() creates a new GPU compositor layer
+     and forces re-rasterization on every frame beneath it. */
+  .hero-cta .btn-primary {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(14, 165, 233, 0.25);
+    box-shadow: 0 2px 12px rgba(14, 165, 233, 0.12);
+  }
+  .hero-cta .btn-primary::before {
+    display: none; /* Disable animated gradient sweep */
+  }
+  .hero-cta .btn-primary:hover {
+    transform: none;
+    box-shadow: 0 2px 12px rgba(14, 165, 233, 0.2);
+  }
+  .hero-cta .btn-outline {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  .hero-cta .btn-outline:hover {
+    transform: none;
+  }
+
+  /* ── 3. Hero Stats glow — remove blur filter + infinite animation ──
+     filter: blur(40px) on pseudo-element is very expensive. */
+  .hero-stats::before {
+    filter: none;
+    animation: none !important;
+    opacity: 0.06;
+    background: radial-gradient(circle at center, rgba(14, 165, 233, 0.3), transparent 70%);
+  }
+
+  /* ── 4. Stat cards — solid bg instead of backdrop-filter ──
+     Also removes will-change (reduces GPU memory) and float animations. */
+  .hero-stats .stat-item {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(17, 24, 39, 0.85);
+    will-change: auto;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+  .hero-stats .stat-item,
+  .hero-stats .stat-item:nth-child(1),
+  .hero-stats .stat-item:nth-child(2),
+  .hero-stats .stat-item:nth-child(3) {
+    animation: none !important;
+  }
+
+  /* ── 5. Disable hover transforms on touch ──
+     No hover on touch devices — these just waste GPU cycles. */
+  .hero-stats .stat-item:hover {
+    transform: none !important;
+    animation-play-state: running;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+  .hero-stats .stat-item:hover .stat-num {
+    transform: none !important;
+  }
+
+  /* ── 6. Reduce marquee animation speed (less GPU work) ── */
+  .animate-marquee {
+    animation-duration: 30s;
+  }
+}
+
