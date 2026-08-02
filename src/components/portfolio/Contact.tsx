@@ -22,7 +22,8 @@ export default function Contact() {
 
     setIsSubmitting(true)
     try {
-      const response = await fetch('https://formsubmit.co/ajax/jeevanandan5451@gmail.com', {
+      const formUrl = process.env.NEXT_PUBLIC_FORMSUBMIT_URL || 'https://formsubmit.co/ajax/your-email@example.com'
+      const response = await fetch(formUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
