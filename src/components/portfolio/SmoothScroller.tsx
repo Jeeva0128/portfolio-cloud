@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactLenis, useLenis } from 'lenis/react'
+import { ReactLenis, useLenis } from '@studio-freight/react-lenis'
 import { ReactNode } from 'react'
 
 export default function SmoothScroller({ children }: { children: ReactNode }) {
