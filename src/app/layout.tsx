@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Archivo } from 'next/font/google'
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
+import Clarity from "@/components/analytics/Clarity"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -86,6 +87,7 @@ export default function RootLayout({
         />
         {children}
         <Toaster />
+        <Clarity />
       </body>
     </html>
   )
