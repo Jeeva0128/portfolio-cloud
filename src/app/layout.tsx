@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Inter, Archivo } from 'next/font/google'
 import "./globals.css"
 import { Toaster } from "@/components/ui/toaster"
@@ -15,13 +15,13 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jeevanandan.me"),
-  title: "Jeeva — Aspiring Cloud Engineer",
+  title: "Jeevanandan K | Cloud Engineer Portfolio",
   description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Jeeva — Aspiring Cloud Engineer",
+    title: "Jeevanandan K | Cloud Engineer Portfolio",
     description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
     url: "https://jeevanandan.me",
     siteName: "Jeevanandan K",
@@ -37,10 +37,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jeeva — Aspiring Cloud Engineer",
+    title: "Jeevanandan K | Cloud Engineer Portfolio",
     description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
     images: ["/img.png"],
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#050505",
 }
 
 export default function RootLayout({
