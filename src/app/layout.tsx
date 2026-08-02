@@ -15,8 +15,17 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://jeevanandan.me"),
-  title: "Jeevanandan K | Cloud Engineer Portfolio",
+  title: {
+    template: "%s | Jeevanandan K",
+    default: "Jeevanandan K | Cloud Engineer Portfolio",
+  },
   description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
+  keywords: ["Cloud Engineer", "DevOps", "AWS", "Terraform", "Docker", "Kubernetes", "Jeevanandan K", "Portfolio"],
+  authors: [{ name: "Jeevanandan K", url: "https://jeevanandan.me" }],
+  creator: "Jeevanandan K",
+  publisher: "Jeevanandan K",
+  category: "technology",
+  applicationName: "Jeevanandan Portfolio",
   alternates: {
     canonical: "/",
   },
@@ -57,6 +66,24 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${archivo.variable} antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Jeevanandan K",
+              jobTitle: "Cloud Engineer",
+              url: "https://jeevanandan.me",
+              sameAs: [
+                "https://github.com/Jeeva0128",
+                "https://www.linkedin.com/in/jeevanandan-cloud/"
+              ],
+              image: "https://jeevanandan.me/img.png",
+              description: "Premium cloud engineering portfolio focused on scalable infrastructure, automation, and modern DevOps.",
+            }),
+          }}
+        />
         {children}
         <Toaster />
       </body>
