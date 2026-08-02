@@ -6,17 +6,17 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Damas',
-    category: 'Agency Framer Template',
+    category: 'Cloud Architecture',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
   },
   {
     title: 'Najm',
-    category: 'SaaS Framer Template',
+    category: 'SaaS Infrastructure',
     image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop',
   },
   {
     title: 'Kavi',
-    category: 'AI Framer Template',
+    category: 'AI Pipeline',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop',
   },
   {
