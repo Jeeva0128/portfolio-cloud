@@ -242,7 +242,7 @@ export default function Hero() {
   }
 
   const titleStyle: React.CSSProperties = {
-    fontSize: 'clamp(64px, 12vw, 155px)',
+    fontSize: 'clamp(56px, 9vw, 130px)',
     fontWeight: 900,
     fontFamily: 'var(--font-archivo), Archivo, sans-serif',
     letterSpacing: '-0.04em',
@@ -313,7 +313,7 @@ export default function Hero() {
       ))}
 
       {/* ─────────── Hero titles ─────────── */}
-      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[16vh] md:pt-[18vh] z-10 pointer-events-none text-center">
+      <div className="absolute inset-0 flex flex-col items-center justify-start pt-[12vh] md:pt-[14vh] z-10 pointer-events-none text-center">
         <h1 aria-label="CLOUD ENGINEER" className="flex flex-col items-center">
           {/* "CLOUD" — staggered letter slide-up */}
           <div className="overflow-hidden" style={{ lineHeight: 0.88 }}>
@@ -401,7 +401,7 @@ export default function Hero() {
       >
         <motion.div
           style={{ rotateX: rotateXVal, rotateY: rotateYVal, transformStyle: 'preserve-3d' }}
-          className="relative w-[260px] md:w-[420px] aspect-[3/4]"
+          className="relative w-[240px] md:w-[280px] lg:w-[min(380px,40vh)] aspect-[3/4]"
         >
           <motion.div
             className="relative w-full h-full"
