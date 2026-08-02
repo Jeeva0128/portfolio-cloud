@@ -3,38 +3,16 @@
 import { navLinks, socials } from '@/data/socials'
 import ScrollReveal from './ScrollReveal'
 import type { ReactNode } from 'react'
+import { Github, Linkedin, Mail } from 'lucide-react'
 import BrandLogo from './BrandLogo'
 
 const socialIcons: Record<string, ReactNode> = {
-  X: (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  ),
-  Instagram: (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="w-4 h-4"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
-      <circle cx="12" cy="12" r="4" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  ),
-  LinkedIn: (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-    </svg>
-  ),
-  YouTube: (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+  GitHub: <Github className="w-4 h-4" />,
+  LinkedIn: <Linkedin className="w-4 h-4" />,
+  Email: <Mail className="w-4 h-4" />,
+  'Dev.to': (
+    <svg width="16" height="16" viewBox="0 0 448 512" fill="currentColor">
+      <path d="M120.1 278.3l41.4-24.9c-3.2-12.7-8.1-23.3-14.7-31.9-6.6-8.6-15.1-12.8-25.5-12.8-12 0-21.5 5.5-28.5 16.5-7 11-10.5 25.1-10.5 42.4 0 17.5 3.5 31.7 10.5 42.7 7 11 16.5 16.5 28.5 16.5 10.6 0 19.3-4.3 25.9-13 6.6-8.7 11.4-19.4 14.5-32.1zm-82.6-9.4c0 30.6 7.6 54.1 22.8 70.5 15.2 16.4 35.7 24.6 61.5 24.6 25 0 44.8-8.1 59.4-24.4 14.6-16.3 21.9-39.7 21.9-70.2 0-30.7-7.3-54.2-21.9-70.5-14.6-16.3-34.4-24.5-59.4-24.5-25.9 0-46.4 8.2-61.5 24.6-15.2 16.4-22.8 39.8-22.8 70.5zm258.9-68.5h-50.6v194.2h125.4v-42.3h-74.8v-34h74.8v-42.3h-74.8v-33.3h74.8v-42.3zm-177.3 194.2v-194.2h-49.3v194.2h49.3zm296.8-194.2h-53l-42.6 137.9-42.6-137.9h-53l69.1 194.2h53l69.1-194.2z" />
     </svg>
   ),
 }
@@ -64,7 +42,7 @@ export default function Footer() {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm text-[#111]/60 hover:text-[#111] transition-colors"
+                  className="text-base font-medium text-[#111]/70 hover:text-[#111] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -91,9 +69,8 @@ export default function Footer() {
           </div>
         </ScrollReveal>
 
-        <p className="text-xs text-[#111]/30 mt-8 text-center md:text-left">
-          Create a free website with Framer, the website builder loved by
-          startups, designers and agencies.
+        <p className="text-sm text-[#111]/40 mt-10 text-center w-full">
+          © {new Date().getFullYear()} Jeevanandan. All rights reserved.
         </p>
       </div>
     </footer>
