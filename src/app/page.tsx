@@ -20,7 +20,7 @@ export default function Home() {
         <main>
           <Hero />
           <About />
-          <TextReveal text="From idea to launch. We craft digital experiences that leave a lasting impression." />
+          <TextReveal text="From architecture to scale. Building secure, resilient cloud infrastructure that drives innovation." />
           <Services />
           <Projects />
           <Testimonials />
