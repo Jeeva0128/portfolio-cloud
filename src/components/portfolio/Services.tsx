@@ -12,17 +12,10 @@ export default function Services() {
   return (
     <section id="skills" className="py-24 md:py-40 px-6 md:px-12 lg:px-20">
       <div className="max-w-7xl mx-auto">
-        {/* Eyebrow label */}
-        <ScrollReveal>
-          <p className="text-xs md:text-sm uppercase tracking-widest text-[#111]/50 mb-4">
-            Skills
-          </p>
-        </ScrollReveal>
-
         {/* Heading — animated word reveal */}
         <AnimatedText
-          text="From idea to launch."
-          className="text-4xl md:text-6xl lg:text-7xl font-archivo font-extrabold leading-tight mb-6"
+          text="Skills"
+          className="text-4xl md:text-6xl lg:text-7xl font-archivo font-extrabold text-[#eb4d6d] leading-tight mb-6"
         />
 
         {/* Description */}
@@ -68,7 +61,7 @@ export default function Services() {
                     {service.labels.map((label) => (
                       <span
                         key={label}
-                        className="text-xs md:text-sm text-white/40 border border-white/10 rounded-full px-4 py-1.5 uppercase tracking-wider"
+                        className="text-xs md:text-sm text-[#eb4d6d] border border-[#eb4d6d]/30 bg-[#eb4d6d]/10 rounded-full px-4 py-1.5 uppercase tracking-wider font-semibold"
                       >
                         {label}
                       </span>
