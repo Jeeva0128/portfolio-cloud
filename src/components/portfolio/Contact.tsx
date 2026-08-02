@@ -7,6 +7,7 @@ import AnimatedText from './AnimatedText'
 import { profile } from '@/data/profile'
 import { navLinks, socials } from '@/data/socials'
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
+import { verifyEmailDomain } from '@/app/actions/verifyEmail'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -22,6 +23,13 @@ export default function Contact() {
 
     setIsSubmitting(true)
     try {
+      const isValidDomain = await verifyEmailDomain(form.email)
+      if (!isValidDomain) {
+        alert('The email address provided does not appear to exist. Please check for typos and try again.')
+        setIsSubmitting(false)
+        return
+      }
+
       const formUrl = process.env.NEXT_PUBLIC_FORMSUBMIT_URL || 'https://formsubmit.co/ajax/your-email@example.com'
       const response = await fetch(formUrl, {
         method: 'POST',
