@@ -2,57 +2,76 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { toast } from 'sonner'
 import ScrollReveal from './ScrollReveal'
 import AnimatedText from './AnimatedText'
 import { profile } from '@/data/profile'
-import { navLinks, socials } from '@/data/socials'
+import { navLinks } from '@/data/socials'
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
 import { verifyEmailDomain } from '@/app/actions/verifyEmail'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.name || !form.email || !form.message) {
-      alert('Please fill out all fields.')
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      toast.error('Please fill out all fields.')
       return
     }
 
     setIsSubmitting(true)
     try {
-      const isValidDomain = await verifyEmailDomain(form.email)
-      if (!isValidDomain) {
-        alert('The email address provided does not appear to exist. Please check for typos and try again.')
+      // Validate email format on the server
+      const isValidEmail = await verifyEmailDomain(form.email)
+      if (!isValidEmail) {
+        toast.error('Please enter a valid email address.')
         setIsSubmitting(false)
         return
       }
 
-      const formUrl = process.env.NEXT_PUBLIC_FORMSUBMIT_URL || 'https://formsubmit.co/ajax/your-email@example.com'
+      const formUrl = process.env.NEXT_PUBLIC_FORMSUBMIT_URL
+      if (!formUrl || formUrl.includes('your-email@example.com')) {
+        toast.error('Contact form is not configured yet. Please email me directly.')
+        setIsSubmitting(false)
+        return
+      }
+
       const response = await fetch(formUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
           name: form.name,
           email: form.email,
           message: form.message,
-          _subject: `New Portfolio Message from ${form.name}`
-        })
+          _subject: `New Portfolio Message from ${form.name}`,
+          _captcha: 'false',
+        }),
       })
 
       if (response.ok) {
-        alert('Message sent successfully! (Note: Check your email to activate the form if this is your first time sending)')
+        toast.success('Message sent! I\'ll get back to you soon.', {
+          description: 'Check your inbox — you may also get a confirmation email.',
+          duration: 6000,
+        })
         setForm({ name: '', email: '', message: '' })
       } else {
-        alert('Oops! Something went wrong.')
+        const data = await response.json().catch(() => null)
+        console.error('FormSubmit error:', response.status, data)
+        toast.error('Something went wrong. Please try again or email me directly.', {
+          description: profile.email,
+        })
       }
     } catch (error) {
-      alert('Oops! Something went wrong.')
+      console.error('Contact form error:', error)
+      toast.error('Failed to send. Please email me directly.', {
+        description: profile.email,
+      })
     } finally {
       setIsSubmitting(false)
     }
@@ -99,7 +118,7 @@ export default function Contact() {
                   <path d="M120.1 278.3l41.4-24.9c-3.2-12.7-8.1-23.3-14.7-31.9-6.6-8.6-15.1-12.8-25.5-12.8-12 0-21.5 5.5-28.5 16.5-7 11-10.5 25.1-10.5 42.4 0 17.5 3.5 31.7 10.5 42.7 7 11 16.5 16.5 28.5 16.5 10.6 0 19.3-4.3 25.9-13 6.6-8.7 11.4-19.4 14.5-32.1zm-82.6-9.4c0 30.6 7.6 54.1 22.8 70.5 15.2 16.4 35.7 24.6 61.5 24.6 25 0 44.8-8.1 59.4-24.4 14.6-16.3 21.9-39.7 21.9-70.2 0-30.7-7.3-54.2-21.9-70.5-14.6-16.3-34.4-24.5-59.4-24.5-25.9 0-46.4 8.2-61.5 24.6-15.2 16.4-22.8 39.8-22.8 70.5zm258.9-68.5h-50.6v194.2h125.4v-42.3h-74.8v-34h74.8v-42.3h-74.8v-33.3h74.8v-42.3zm-177.3 194.2v-194.2h-49.3v194.2h49.3zm296.8-194.2h-53l-42.6 137.9-42.6-137.9h-53l69.1 194.2h53l69.1-194.2z" />
                 </svg>
               </a>
-              <a href="mailto:jeevanandan5451@gmail.com" className="bg-white/5 hover:bg-white/10 p-3 rounded-lg transition-colors border border-white/10 text-white flex items-center justify-center">
+              <a href={`mailto:${profile.email}`} className="bg-white/5 hover:bg-white/10 p-3 rounded-lg transition-colors border border-white/10 text-white flex items-center justify-center">
                 <Mail size={20} />
               </a>
             </div>
