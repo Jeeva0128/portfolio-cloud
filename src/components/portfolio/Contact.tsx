@@ -8,7 +8,6 @@ import AnimatedText from './AnimatedText'
 import { profile } from '@/data/profile'
 import { navLinks } from '@/data/socials'
 import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react'
-import { verifyEmailDomain } from '@/app/actions/verifyEmail'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -24,47 +23,30 @@ export default function Contact() {
 
     setIsSubmitting(true)
     try {
-      // Validate email format on the server
-      const isValidEmail = await verifyEmailDomain(form.email)
-      if (!isValidEmail) {
-        toast.error('Please enter a valid email address.')
-        setIsSubmitting(false)
-        return
-      }
-
-      const formUrl = process.env.NEXT_PUBLIC_FORMSUBMIT_URL
-      if (!formUrl || formUrl.includes('your-email@example.com')) {
-        toast.error('Contact form is not configured yet. Please email me directly.')
-        setIsSubmitting(false)
-        return
-      }
-
-      const response = await fetch(formUrl, {
+      // Call our server-side API route (avoids CORS issues with FormSubmit)
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name,
           email: form.email,
           message: form.message,
-          _subject: `New Portfolio Message from ${form.name}`,
-          _captcha: 'false',
         }),
       })
 
-      if (response.ok) {
-        toast.success('Message sent! I\'ll get back to you soon.', {
-          description: 'Check your inbox — you may also get a confirmation email.',
+      const data = await response.json().catch(() => null)
+
+      if (response.ok && data?.success) {
+        toast.success("Message sent! I'll get back to you soon.", {
+          description: 'Check your inbox — you may also receive a confirmation email.',
           duration: 6000,
         })
         setForm({ name: '', email: '', message: '' })
       } else {
-        const data = await response.json().catch(() => null)
-        console.error('FormSubmit error:', response.status, data)
-        toast.error('Something went wrong. Please try again or email me directly.', {
-          description: profile.email,
+        const errMsg = data?.error || 'Something went wrong. Please try again.'
+        console.error('Contact form error:', response.status, data)
+        toast.error(errMsg, {
+          description: `Or email me directly: ${profile.email}`,
         })
       }
     } catch (error) {
