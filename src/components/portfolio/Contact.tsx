@@ -23,14 +23,22 @@ export default function Contact() {
 
     setIsSubmitting(true)
     try {
-      // Call our server-side API route (avoids CORS issues with FormSubmit)
-      const response = await fetch('/api/contact', {
+      // Web3Forms — called directly from browser (free plan requires client-side)
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          message: form.message,
+          access_key: '11a6b24e-98d6-46eb-9128-0735bc60ee8a',
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+          subject: `New Portfolio Message from ${form.name.trim()}`,
+          replyto: form.email.trim(),
+          from_name: 'Portfolio Contact Form',
+          botcheck: '',
         }),
       })
 
@@ -38,14 +46,13 @@ export default function Contact() {
 
       if (response.ok && data?.success) {
         toast.success("Message sent! I'll get back to you soon.", {
-          description: 'Check your inbox — you may also receive a confirmation email.',
+          description: 'Thanks for reaching out.',
           duration: 6000,
         })
         setForm({ name: '', email: '', message: '' })
       } else {
-        const errMsg = data?.error || 'Something went wrong. Please try again.'
-        console.error('Contact form error:', response.status, data)
-        toast.error(errMsg, {
+        console.error('Web3Forms error:', response.status, data)
+        toast.error(data?.message || 'Something went wrong. Please try again.', {
           description: `Or email me directly: ${profile.email}`,
         })
       }
