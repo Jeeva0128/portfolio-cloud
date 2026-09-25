@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { profile } from '@/data/profile'
+
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
+const ACCESS_KEY = process.env.WEB3FORMS_ACCESS_KEY || '11a6b24e-98d6-46eb-9128-0735bc60ee8a'
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
     const { name, email, message } = body
 
-    // Basic server-side validation
+    // Server-side validation
     if (!name?.trim() || !email?.trim() || !message?.trim()) {
       return NextResponse.json({ error: 'All fields are required.' }, { status: 400 })
     }
@@ -15,32 +17,33 @@ export async function POST(req: NextRequest) {
     if (!emailRegex.test(email.trim())) {
       return NextResponse.json({ error: 'Invalid email address.' }, { status: 400 })
     }
-    const formSubmitEmail = process.env.FORMSUBMIT_EMAIL || profile.email || 'jeevanandan5451@gmail.com'
 
-    // Call FormSubmit from the server — no CORS issues
-    const response = await fetch(`https://formsubmit.co/ajax/${formSubmitEmail}`, {
+    const response = await fetch(WEB3FORMS_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
       body: JSON.stringify({
+        access_key: ACCESS_KEY,
         name: name.trim(),
         email: email.trim(),
         message: message.trim(),
-        _subject: `New Portfolio Message from ${name.trim()}`,
-        _captcha: 'false',
-        _replyto: email.trim(),
+        subject: `New Portfolio Message from ${name.trim()}`,
+        replyto: email.trim(),
+        from_name: 'Portfolio Contact Form',
+        botcheck: '',
       }),
     })
 
-    if (response.ok) {
+    const data = await response.json().catch(() => null)
+
+    if (response.ok && data?.success) {
       return NextResponse.json({ success: true })
     } else {
-      const data = await response.json().catch(() => null)
-      console.error('FormSubmit error:', response.status, data)
+      console.error('Web3Forms error:', response.status, data)
       return NextResponse.json(
-        { error: 'Failed to send message. Please try again.' },
+        { error: data?.message || 'Failed to send message.' },
         { status: response.status }
       )
     }
