@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { profile } from '@/data/profile'
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,12 +15,7 @@ export async function POST(req: NextRequest) {
     if (!emailRegex.test(email.trim())) {
       return NextResponse.json({ error: 'Invalid email address.' }, { status: 400 })
     }
-
-    const formSubmitEmail = process.env.FORMSUBMIT_EMAIL
-    if (!formSubmitEmail) {
-      console.error('FORMSUBMIT_EMAIL env variable is not set.')
-      return NextResponse.json({ error: 'Server configuration error.' }, { status: 500 })
-    }
+    const formSubmitEmail = process.env.FORMSUBMIT_EMAIL || profile.email || 'jeevanandan5451@gmail.com'
 
     // Call FormSubmit from the server — no CORS issues
     const response = await fetch(`https://formsubmit.co/ajax/${formSubmitEmail}`, {
