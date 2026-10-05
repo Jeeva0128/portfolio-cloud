@@ -8,7 +8,7 @@ export const projects: Project[] = [
   {
     title: 'Docker-web app',
     category: 'Miniproject',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&h=750&fit=crop&auto=format',
+    image: '/taskflow-cover.svg',
     href: '/taskflow',
   },
   {

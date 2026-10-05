@@ -1,0 +1,91 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1000" rx="32" fill="#09090B"/>
+  <rect x="48" y="48" width="1504" height="904" rx="24" fill="#111114" stroke="#27272A" stroke-width="2"/>
+  <rect x="48" y="48" width="270" height="904" rx="24" fill="#0D0D10"/>
+  <path d="M294 48V952" stroke="#27272A" stroke-width="2"/>
+  <rect x="84" y="86" width="42" height="42" rx="12" fill="#6366F1"/>
+  <path d="M98 107L106 115L116 99" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="142" y="114" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="25" font-weight="700">TaskFlow</text>
+  <text x="84" y="204" fill="#71717A" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">WORKSPACE</text>
+  <rect x="72" y="230" width="222" height="54" rx="10" fill="#312E81" fill-opacity="0.5"/>
+  <rect x="88" y="247" width="20" height="20" rx="4" stroke="#A5B4FC" stroke-width="2"/>
+  <path d="M94 257L99 262L105 251" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="124" y="263" fill="#E0E7FF" font-family="Arial, sans-serif" font-size="16" font-weight="600">Dashboard</text>
+  <circle cx="98" cy="327" r="10" stroke="#52525B" stroke-width="2"/>
+  <path d="M98 321V333M92 327H104" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
+  <text x="124" y="333" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="16">Tasks</text>
+  <path d="M89 390H107M89 396H107M89 402H107" stroke="#52525B" stroke-width="2" stroke-linecap="round"/>
+  <text x="124" y="401" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="16">Projects</text>
+  <path d="M84 878H258" stroke="#27272A"/>
+  <circle cx="104" cy="910" r="18" fill="#27272A"/>
+  <text x="96" y="916" fill="#A5B4FC" font-family="Arial, sans-serif" font-size="14" font-weight="700">JK</text>
+  <text x="136" y="908" fill="#E4E4E7" font-family="Arial, sans-serif" font-size="14" font-weight="600">Jeevanandan</text>
+  <text x="136" y="929" fill="#71717A" font-family="Arial, sans-serif" font-size="12">Cloud engineer</text>
+  <text x="354" y="122" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="31" font-weight="700">Good morning, Jeeva</text>
+  <text x="354" y="154" fill="#71717A" font-family="Arial, sans-serif" font-size="16">Here is what's happening with your projects today.</text>
+  <rect x="1372" y="91" width="126" height="42" rx="10" fill="#18181B" stroke="#27272A"/>
+  <circle cx="1397" cy="112" r="6" fill="#6366F1"/>
+  <text x="1413" y="118" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="13">Live workspace</text>
+  <g>
+    <rect x="354" y="204" width="270" height="142" rx="14" fill="#18181B" stroke="#27272A"/>
+    <text x="378" y="238" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="14">Total Tasks</text>
+    <text x="378" y="295" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="42" font-weight="700">24</text>
+    <path d="M558 236L568 246L580 230" stroke="#6366F1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="378" y="322" fill="#6366F1" font-family="Arial, sans-serif" font-size="12">+12% this week</text>
+  </g>
+  <g>
+    <rect x="646" y="204" width="270" height="142" rx="14" fill="#18181B" stroke="#27272A"/>
+    <text x="670" y="238" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="14">Completed</text>
+    <text x="670" y="295" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="42" font-weight="700">18</text>
+    <circle cx="868" cy="244" r="13" stroke="#34D399" stroke-width="3"/>
+    <path d="M861 244L866 249L875 238" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="670" y="322" fill="#34D399" font-family="Arial, sans-serif" font-size="12">75% complete</text>
+  </g>
+  <g>
+    <rect x="938" y="204" width="270" height="142" rx="14" fill="#18181B" stroke="#27272A"/>
+    <text x="962" y="238" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="14">In Progress</text>
+    <text x="962" y="295" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="42" font-weight="700">04</text>
+    <circle cx="1158" cy="244" r="13" stroke="#818CF8" stroke-width="3"/>
+    <path d="M1158 237V244L1163 248" stroke="#818CF8" stroke-width="3" stroke-linecap="round"/>
+    <text x="962" y="322" fill="#818CF8" font-family="Arial, sans-serif" font-size="12">Active today</text>
+  </g>
+  <g>
+    <rect x="1230" y="204" width="268" height="142" rx="14" fill="#18181B" stroke="#27272A"/>
+    <text x="1254" y="238" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="14">Overdue</text>
+    <text x="1254" y="295" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="42" font-weight="700">02</text>
+    <path d="M1442 231L1457 258H1427L1442 231Z" stroke="#F87171" stroke-width="3" stroke-linejoin="round"/>
+    <text x="1254" y="322" fill="#F87171" font-family="Arial, sans-serif" font-size="12">Needs attention</text>
+  </g>
+  <rect x="354" y="382" width="545" height="456" rx="14" fill="#18181B" stroke="#27272A"/>
+  <text x="382" y="426" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="19" font-weight="700">Productivity Overview</text>
+  <text x="382" y="454" fill="#71717A" font-family="Arial, sans-serif" font-size="13">Your task completion rate</text>
+  <circle cx="625" cy="620" r="133" stroke="#27272A" stroke-width="22"/>
+  <circle cx="625" cy="620" r="133" stroke="#6366F1" stroke-width="22" stroke-linecap="round" stroke-dasharray="627 835" transform="rotate(-90 625 620)"/>
+  <text x="625" y="630" text-anchor="middle" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="45" font-weight="700">75%</text>
+  <text x="625" y="658" text-anchor="middle" fill="#71717A" font-family="Arial, sans-serif" font-size="14">Completed</text>
+  <rect x="927" y="382" width="571" height="456" rx="14" fill="#18181B" stroke="#27272A"/>
+  <text x="957" y="426" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="19" font-weight="700">Recent Tasks</text>
+  <text x="957" y="454" fill="#71717A" font-family="Arial, sans-serif" font-size="13">Your latest activities</text>
+  <g>
+    <circle cx="972" cy="510" r="10" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-width="2"/>
+    <path d="M968 510L971 513L977 506" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1004" y="507" fill="#E4E4E7" font-family="Arial, sans-serif" font-size="15" font-weight="600">Ship dashboard improvements</text>
+    <text x="1004" y="530" fill="#71717A" font-family="Arial, sans-serif" font-size="12">Completed · High priority</text>
+    <path d="M957 557H1468" stroke="#27272A"/>
+  </g>
+  <g>
+    <circle cx="972" cy="602" r="10" fill="#818CF8" fill-opacity="0.2" stroke="#818CF8" stroke-width="2"/>
+    <circle cx="972" cy="602" r="3" fill="#818CF8"/>
+    <text x="1004" y="599" fill="#E4E4E7" font-family="Arial, sans-serif" font-size="15" font-weight="600">Connect API to Atlas</text>
+    <text x="1004" y="622" fill="#71717A" font-family="Arial, sans-serif" font-size="12">In progress · Medium priority</text>
+    <path d="M957 649H1468" stroke="#27272A"/>
+  </g>
+  <g>
+    <circle cx="972" cy="694" r="10" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="2"/>
+    <path d="M968 694L971 697L977 690" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1004" y="691" fill="#E4E4E7" font-family="Arial, sans-serif" font-size="15" font-weight="600">Write deployment notes</text>
+    <text x="1004" y="714" fill="#71717A" font-family="Arial, sans-serif" font-size="12">Completed · Low priority</text>
+    <path d="M957 741H1468" stroke="#27272A"/>
+  </g>
+  <text x="957" y="792" fill="#818CF8" font-family="Arial, sans-serif" font-size="13" font-weight="600">View all tasks  →</text>
+</svg>
