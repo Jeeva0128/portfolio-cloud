@@ -1,0 +1,31 @@
+import Link from 'next/link'
+import { ArrowLeft, ArrowUpRight, Container, Github, Play, ShieldCheck, Terminal } from 'lucide-react'
+import TaskflowArchitecture, { TaskflowDeploymentSection } from '@/components/portfolio/TaskflowArchitecture'
+import AnimatedText from '@/components/portfolio/AnimatedText'
+import ScrollReveal from '@/components/portfolio/ScrollReveal'
+import SmoothScroller from '@/components/portfolio/SmoothScroller'
+import { taskflowConfig } from '@/lib/taskflow-config'
+
+export const metadata = {
+  title: 'TaskFlow Architecture Case Study',
+  description: 'A cloud architecture case study for TaskFlow, a containerized task management application.',
+}
+
+export default function TaskflowCaseStudy() {
+  return (
+    <SmoothScroller>
+      <main className="min-h-screen bg-[#faf7f3]">
+      <header className="border-b border-[#111]/10 px-6 py-5 md:px-12 lg:px-20"><div className="mx-auto flex max-w-7xl items-center justify-between"><Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#111] transition-opacity hover:opacity-60"><ArrowLeft size={16} /> Jeevanandan / Work</Link><span className="font-mono text-xs uppercase tracking-[0.18em] text-[#111]/40">Case study 01</span></div></header>
+      <ScrollReveal><section className="px-6 pb-24 pt-20 md:px-12 md:pb-32 md:pt-32 lg:px-20"><div className="mx-auto max-w-7xl"><div className="max-w-4xl"><p className="mb-5 text-xs font-semibold uppercase tracking-[0.24em] text-[#eb4d6d]">TaskFlow · Containerized task management</p><AnimatedText as="h1" className="text-5xl font-extrabold tracking-tight md:text-8xl" text="A task app with its deployment story on the same canvas." /><p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#111]/65">A practical case study in separating application runtime from deployment experimentation: a Vercel frontend talks to a Dockerized Node.js API, while MongoDB Atlas owns persistence outside the compute boundary.</p></div><div className="mt-12 flex flex-wrap gap-3"><a href={taskflowConfig.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#111] px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">Live demo <ArrowUpRight size={15} /></a><a href={taskflowConfig.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-[#111]/15 px-5 py-3 text-sm font-semibold text-[#111] transition-colors hover:bg-[#111] hover:text-white"><Github size={15} /> Source on GitHub</a></div><div className="mt-20 grid max-w-4xl gap-4 sm:grid-cols-3"><div className="case-stat"><Terminal size={17} /><strong>Node.js + Express</strong><span>REST API runtime</span></div><div className="case-stat"><ShieldCheck size={17} /><strong>JWT auth</strong><span>Protected requests</span></div><div className="case-stat"><Play size={17} /><strong>Tasks CRUD</strong><span>Verified product flow</span></div></div></div></section></ScrollReveal>
+      <ScrollReveal><TaskflowArchitecture /></ScrollReveal>
+      <ScrollReveal><section className="bg-[#faf7f3] px-6 py-24 md:px-12 md:py-32 lg:px-20"><div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#eb4d6d]">03 / Local parity</p><h2 className="text-4xl font-extrabold tracking-tight md:text-5xl" style={{ fontFamily: 'var(--font-archivo)' }}>Local development stays portable.</h2></div><div className="local-dev-panel"><div className="local-dev-node"><Terminal size={17} /> Developer laptop</div><div className="local-dev-arrow">↓</div><div className="local-dev-node"><div><Container size={17} /> Docker</div><span>TaskFlow API · Node.js + Express</span></div><div className="local-dev-arrow">↓</div><div className="local-dev-node"><DatabaseIcon /><div><strong>MongoDB service</strong><span>Persistent local data volume</span></div></div><p className="mt-5 text-xs leading-relaxed text-[#111]/50">The repository confirms Dockerized API development; no local network name or MongoDB container configuration is asserted here without source evidence.</p></div></div></section></ScrollReveal>
+      <ScrollReveal><TaskflowDeploymentSection /></ScrollReveal>
+      <ScrollReveal><section className="bg-[#111] px-6 py-24 text-white md:px-12 md:py-32 lg:px-20"><div className="mx-auto max-w-7xl"><p className="mb-4 text-xs font-semibold uppercase tracking-[0.24em] text-[#eb4d6d]">06 / Engineering notes</p><div className="grid gap-10 md:grid-cols-3"><div><h2 className="text-2xl font-bold" style={{ fontFamily: 'var(--font-archivo)' }}>Keep state at the edge.</h2><p className="mt-3 text-sm leading-relaxed text-white/50">JWT is returned by the API and attached to protected requests by the frontend client.</p></div><div><h2 className="text-2xl font-bold" style={{ fontFamily: 'var(--font-archivo)' }}>Keep persistence managed.</h2><p className="mt-3 text-sm leading-relaxed text-white/50">Atlas is represented as an external service, not a container hidden inside EC2.</p></div><div><h2 className="text-2xl font-bold" style={{ fontFamily: 'var(--font-archivo)' }}>Keep claims precise.</h2><p className="mt-3 text-sm leading-relaxed text-white/50">ECS and Fargate remain clearly marked as configured or explored rather than current runtime.</p></div></div><div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-white/10 pt-8"><p className="text-sm text-white/50">Build notes, architecture decisions, and the running demo live together here.</p><div className="flex gap-3"><a href={taskflowConfig.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm hover:bg-white hover:text-[#111]"><Github size={15} /> GitHub</a><a href={taskflowConfig.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#eb4d6d] px-4 py-2 text-sm font-semibold hover:bg-[#f26782]">Live demo <ArrowUpRight size={15} /></a></div></div></div></section></ScrollReveal>
+    </main>
+    </SmoothScroller>
+  )
+}
+
+function DatabaseIcon() {
+  return <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#eb4d6d]/10 text-[#eb4d6d]"><span className="text-sm font-bold">DB</span></div>
+}

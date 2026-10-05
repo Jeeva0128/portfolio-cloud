@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 import ScrollReveal from './ScrollReveal'
 import AnimatedText from './AnimatedText'
 import { projects } from '@/data/projects'
@@ -31,8 +32,8 @@ export default function Projects() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {projects.map((project, index) => (
-            <ScrollReveal key={project.title} delay={index * 0.1}>
+          {projects.map((project, index) => {
+            const CardContent = (
               <motion.div
                 className="group bg-[#111] rounded-[24px] overflow-hidden cursor-pointer"
                 // Disable whileHover on mobile — no hover on touch devices
@@ -60,8 +61,20 @@ export default function Projects() {
                   </p>
                 </div>
               </motion.div>
-            </ScrollReveal>
-          ))}
+            );
+
+            return (
+              <ScrollReveal key={project.title} delay={index * 0.1}>
+                {project.href ? (
+                  <Link href={project.href} className="block w-full h-full">
+                    {CardContent}
+                  </Link>
+                ) : (
+                  CardContent
+                )}
+              </ScrollReveal>
+            )
+          })}
         </div>
       </div>
     </section>

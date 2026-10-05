@@ -2,12 +2,14 @@ export interface Project {
   title: string
   category: string
   image: string
+  href?: string
 }
 export const projects: Project[] = [
   {
-    title: 'Damas',
-    category: 'Cloud Architecture',
+    title: 'Docker-web app',
+    category: 'Miniproject',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
+    href: '/taskflow',
   },
   {
     title: 'Najm',
