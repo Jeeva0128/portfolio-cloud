@@ -75,6 +75,9 @@ const taskSchema = z.object({
   dueDate: z.date().optional().nullable(),
 });
 
+type TaskFormInput = z.input<typeof taskSchema>;
+type TaskFormOutput = z.output<typeof taskSchema>;
+
 export default function TasksPage() {
   const queryClient = useQueryClient();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -90,7 +93,7 @@ export default function TasksPage() {
   const tasks = tasksData?.tasks || tasksData?.data || tasksData || [];
 
   const createMutation = useMutation({
-    mutationFn: (data: z.infer<typeof taskSchema>) => taskflowApi.tasks.create(data),
+    mutationFn: (data: TaskFormOutput) => taskflowApi.tasks.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
       queryClient.invalidateQueries({ queryKey: ['task-stats'] });
@@ -104,7 +107,7 @@ export default function TasksPage() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string, data: Partial<z.infer<typeof taskSchema>> }) => 
+    mutationFn: ({ id, data }: { id: string, data: Partial<TaskFormOutput> }) =>
       taskflowApi.tasks.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
@@ -130,7 +133,7 @@ export default function TasksPage() {
     }
   });
 
-  const form = useForm<z.infer<typeof taskSchema>>({
+  const form = useForm<TaskFormInput, unknown, TaskFormOutput>({
     resolver: zodResolver(taskSchema),
     defaultValues: {
       title: "",
@@ -140,7 +143,7 @@ export default function TasksPage() {
     },
   });
 
-  const editForm = useForm<z.infer<typeof taskSchema>>({
+  const editForm = useForm<TaskFormInput, unknown, TaskFormOutput>({
     resolver: zodResolver(taskSchema),
     defaultValues: {
       title: "",
