@@ -22,7 +22,7 @@ export const metadata = {
 }
 
 const LINKS = {
-  demo: 'https://url-shortner-ui-8m49-woad.vercel.app/',
+  demo: 'https://jeevanandan.me/project-shortner',
   endpoint: 'https://short.jeevanandan.me',
   frontendRepo: 'https://github.com/Jeeva0128/URL-SHORTNER-UI',
   backendRepo: 'https://github.com/Jeeva0128/URL-SHORTNER',
