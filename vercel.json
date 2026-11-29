@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/project-shortner",
+      "destination": "https://url-shortner-ui-8m49-woad.vercel.app/project-shortner/"
+    },
+    {
+      "source": "/project-shortner/:path*",
+      "destination": "https://url-shortner-ui-8m49-woad.vercel.app/project-shortner/:path*"
+    }
+  ]
+}

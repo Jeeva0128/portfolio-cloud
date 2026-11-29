@@ -1,0 +1,98 @@
+<svg width="1600" height="1000" viewBox="0 0 1600 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1000" rx="32" fill="#09090B"/>
+  <rect x="48" y="48" width="1504" height="904" rx="24" fill="#111114" stroke="#27272A" stroke-width="2"/>
+
+  <!-- Top bar -->
+  <rect x="48" y="48" width="1504" height="76" rx="24" fill="#0D0D10"/>
+  <path d="M48 124H1552" stroke="#27272A" stroke-width="2"/>
+  <circle cx="92" cy="86" r="7" fill="#EB4D6D"/>
+  <circle cx="116" cy="86" r="7" fill="#27272A"/>
+  <circle cx="140" cy="86" r="7" fill="#27272A"/>
+  <text x="176" y="92" fill="#E4E4E7" font-family="monospace" font-size="16" font-weight="600">short.jeevanandan.me</text>
+  <rect x="1318" y="67" width="198" height="38" rx="19" fill="#18181B" stroke="#27272A"/>
+  <circle cx="1342" cy="86" r="5" fill="#34D399"/>
+  <text x="1358" y="91" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="13" font-weight="600">Zero-Idle Serverless</text>
+
+  <!-- Left column: Rust + Leptos WASM Client -->
+  <rect x="96" y="176" width="380" height="460" rx="20" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="124" y="204" width="142" height="28" rx="14" fill="#EB4D6D" fill-opacity="0.16"/>
+  <text x="140" y="223" fill="#EB4D6D" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">VERCEL · WASM CSR</text>
+  <text x="124" y="270" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="28" font-weight="700">Rust + Leptos UI</text>
+  <text x="124" y="300" fill="#71717A" font-family="Arial, sans-serif" font-size="15">Compiled via Trunk to WebAssembly</text>
+
+  <rect x="124" y="336" width="324" height="54" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="142" y="368" fill="#A1A1AA" font-family="monospace" font-size="14">https://jeevanandan.me/...</text>
+
+  <rect x="124" y="408" width="324" height="48" rx="12" fill="#EB4D6D"/>
+  <text x="230" y="438" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="15" font-weight="700">Shorten URL →</text>
+
+  <rect x="124" y="480" width="324" height="122" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="142" y="510" fill="#71717A" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">SHORTENED OUTPUT</text>
+  <text x="142" y="544" fill="#34D399" font-family="monospace" font-size="16" font-weight="700">https://short.jeevanandan.me/a7x9</text>
+  <text x="142" y="576" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="13">CORS preflight verified · 301/302 redirect</text>
+
+  <!-- Arrow 1 -->
+  <path d="M476 406H556" stroke="#EB4D6D" stroke-width="3" stroke-dasharray="6 6"/>
+  <polygon points="556,398 572,406 556,414" fill="#EB4D6D"/>
+
+  <!-- Middle column: API Gateway v2 + Python 3.13 Lambdas -->
+  <rect x="572" y="176" width="444" height="460" rx="20" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="600" y="204" width="168" height="28" rx="14" fill="#6366F1" fill-opacity="0.18"/>
+  <text x="616" y="223" fill="#A5B4FC" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">HTTP API GATEWAY V2</text>
+  <text x="600" y="270" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="28" font-weight="700">AWS Lambda (Py 3.13)</text>
+  <text x="600" y="300" fill="#71717A" font-family="Arial, sans-serif" font-size="15">Per-function least-privilege IAM roles</text>
+
+  <!-- Lambda 1 -->
+  <rect x="600" y="336" width="388" height="124" rx="14" fill="#09090B" stroke="#27272A"/>
+  <circle cx="626" cy="368" r="6" fill="#EB4D6D"/>
+  <text x="644" y="374" fill="#FAFAFA" font-family="monospace" font-size="17" font-weight="700">create_url</text>
+  <rect x="866" y="352" width="102" height="28" rx="8" fill="#27272A"/>
+  <text x="881" y="370" fill="#E4E4E7" font-family="monospace" font-size="12">POST /</text>
+  <text x="620" y="408" fill="#A1A1AA" font-family="monospace" font-size="13">IAM: dynamodb:PutItem</text>
+  <text x="620" y="434" fill="#71717A" font-family="Arial, sans-serif" font-size="13">Generates short code &amp; stores target URL</text>
+
+  <!-- Lambda 2 -->
+  <rect x="600" y="478" width="388" height="124" rx="14" fill="#09090B" stroke="#27272A"/>
+  <circle cx="626" cy="510" r="6" fill="#34D399"/>
+  <text x="644" y="516" fill="#FAFAFA" font-family="monospace" font-size="17" font-weight="700">redirect_url</text>
+  <rect x="854" y="494" width="114" height="28" rx="8" fill="#27272A"/>
+  <text x="868" y="512" fill="#E4E4E7" font-family="monospace" font-size="12">GET /{id}</text>
+  <text x="620" y="550" fill="#A1A1AA" font-family="monospace" font-size="13">IAM: dynamodb:GetItem</text>
+  <text x="620" y="576" fill="#71717A" font-family="Arial, sans-serif" font-size="13">Resolves key &amp; returns HTTP redirect</text>
+
+  <!-- Arrow 2 -->
+  <path d="M1016 406H1096" stroke="#34D399" stroke-width="3" stroke-dasharray="6 6"/>
+  <polygon points="1096,398 1112,406 1096,414" fill="#34D399"/>
+
+  <!-- Right column: DynamoDB + ACM -->
+  <rect x="1112" y="176" width="392" height="218" rx="20" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="1140" y="204" width="144" height="28" rx="14" fill="#34D399" fill-opacity="0.15"/>
+  <text x="1156" y="223" fill="#34D399" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">PERSISTENCE</text>
+  <text x="1140" y="270" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="26" font-weight="700">DynamoDB</text>
+  <text x="1140" y="302" fill="#A1A1AA" font-family="monospace" font-size="14">PAY_PER_REQUEST</text>
+  <text x="1140" y="338" fill="#71717A" font-family="Arial, sans-serif" font-size="14">Single-digit ms key-value lookups</text>
+  <text x="1140" y="362" fill="#71717A" font-family="Arial, sans-serif" font-size="14">Zero provisioned idle capacity</text>
+
+  <rect x="1112" y="418" width="392" height="218" rx="20" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="1140" y="446" width="136" height="28" rx="14" fill="#F59E0B" fill-opacity="0.15"/>
+  <text x="1156" y="465" fill="#FBBF24" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1">TLS &amp; DOMAIN</text>
+  <text x="1140" y="512" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="26" font-weight="700">AWS ACM + DNS</text>
+  <text x="1140" y="544" fill="#A1A1AA" font-family="monospace" font-size="14">short.jeevanandan.me</text>
+  <text x="1140" y="580" fill="#71717A" font-family="Arial, sans-serif" font-size="14">Custom domain mapping &amp; TLS</text>
+  <text x="1140" y="604" fill="#71717A" font-family="Arial, sans-serif" font-size="14">Managed in persistent foundation/</text>
+
+  <!-- Bottom bar: Terraform Split -->
+  <rect x="96" y="676" width="1408" height="224" rx="20" fill="#0D0D10" stroke="#27272A" stroke-width="2"/>
+  <text x="128" y="720" fill="#FAFAFA" font-family="Arial, sans-serif" font-size="20" font-weight="700">Terraform Infrastructure-as-Code Architecture</text>
+  <text x="128" y="746" fill="#71717A" font-family="Arial, sans-serif" font-size="14">Decoupled state lifecycle for safe, repeatable deployments</text>
+
+  <rect x="128" y="772" width="654" height="100" rx="14" fill="#18181B" stroke="#27272A"/>
+  <text x="152" y="806" fill="#A5B4FC" font-family="monospace" font-size="16" font-weight="700">foundation/</text>
+  <text x="284" y="806" fill="#71717A" font-family="Arial, sans-serif" font-size="13">Persistent Layer</text>
+  <text x="152" y="840" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="14">ACM TLS Certificate · Custom Domain Mapping · Remote S3 State</text>
+
+  <rect x="818" y="772" width="654" height="100" rx="14" fill="#18181B" stroke="#27272A"/>
+  <text x="842" y="806" fill="#EB4D6D" font-family="monospace" font-size="16" font-weight="700">app/terraform/</text>
+  <text x="1002" y="806" fill="#71717A" font-family="Arial, sans-serif" font-size="13">Ephemeral Application Stack</text>
+  <text x="842" y="840" fill="#A1A1AA" font-family="Arial, sans-serif" font-size="14">HTTP API Gateway v2 · Python 3.13 Lambdas · IAM Roles · DynamoDB</text>
+</svg>

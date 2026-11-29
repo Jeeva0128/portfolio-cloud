@@ -4,6 +4,7 @@ export interface Project {
   image: string
   href?: string
 }
+
 export const projects: Project[] = [
   {
     title: 'Docker-web app',
@@ -12,9 +13,10 @@ export const projects: Project[] = [
     href: '/taskflow',
   },
   {
-    title: 'Najm',
-    category: 'SaaS Infrastructure',
-    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop',
+    title: 'Serverless URL Shortener',
+    category: 'Software Engineering · Serverless & Infrastructure as Code',
+    image: '/url-shortener-cover.svg',
+    href: '/url-shortener',
   },
   {
     title: 'Kavi',
