@@ -9,6 +9,7 @@ A modern, high-fidelity portfolio website built from the ground up to showcase m
 - **Custom Built** — Fully custom React components with zero reliance on drag-and-drop website builders
 - **Performance Optimized** — Next.js 16 App Router for blazing-fast load times and SEO
 - **Dynamic Animations** — Framer Motion for buttery-smooth scroll reveals and complex staggered character decoding effects
+- **Editorial About Section** — Responsive profile layout with a portrait, animated scroll reveals, and a call to action linking to Contact
 - **Smart Contact Form** — Built-in DNS MX record validation to stop spam at the source without forcing user friction
 - **Responsive Architecture** — Mobile-first, fully fluid layout scaling gracefully from 320px to ultra-wide 4K displays
 - **Premium Aesthetics** — Glassmorphism, noise overlays, and a curated high-contrast typography system
@@ -47,7 +48,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 - `/src/app`: Next.js App Router layout and pages
 - `/src/components/portfolio`: All custom UI components (Hero, Navbar, About, Projects, Contact, etc.)
-- `/src/data`: Centralized content files allowing easy updates to projects, blogs, and profile data without touching UI code
+- `/src/data`: Centralized content files allowing easy updates to projects, blogs, and profile data without touching UI code; the About section's greeting and copy are configured in `profile.ts`
 - `/src/app/actions`: Backend Server Actions for secure processing (like email domain validation)
 
 ## License
